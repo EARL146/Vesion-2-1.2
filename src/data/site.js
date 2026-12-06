@@ -60,6 +60,7 @@ export const PROFILE = {
   avatarSmall: './illustrations/rail-avatar-sm.webp',
   chatAvatar: './illustrations/chat-avatar.webp',
   photo: './portrait.jpg',
+  mobilePhoto: './illustrations/mobile-portrait-nobg.webp',
   photoDark: './preview_on_dark.jpg',
   deskIllustration: './illustrations/about-desk.webp',
   codingSince: 2025

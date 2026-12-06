@@ -82,7 +82,7 @@ export default function MobileHome({ onOpenResume }) {
     <div className="mhome">
       <section className="mhero" aria-label="Introduction">
         <div className="mhero__portrait">
-          <img src={PROFILE.avatar} alt={`Illustrated portrait of ${PROFILE.name}`} />
+          <img src={PROFILE.mobilePhoto} alt={`Portrait of ${PROFILE.name}`} />
         </div>
 
         <span className="mhero__kicker">FULL-STACK DEVELOPER · BSIT</span>
