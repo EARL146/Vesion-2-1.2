@@ -557,7 +557,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(14px, 2vh, 22px) 18px clamp(12px, 1.6vh, 18px);
+  padding: clamp(14px, 2vh, 22px) clamp(11px, 1.15vw, 18px) clamp(12px, 1.6vh, 18px);
   border-radius: 22px;
   background: linear-gradient(180deg, #F6F9FD 0%, var(--intro-ground) 100%);
   color: #0B1E3F;
@@ -686,11 +686,11 @@
   position: relative;
   width: min(100%, 242px);
   margin-top: 6px;
-  padding: 8px 10px 8px 9px;
+  padding: 7px 8px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  border-radius: 16px;
+  gap: 8px;
+  border-radius: 15px;
   background: linear-gradient(135deg, #FFFFFF 0%, #F6FAFF 100%);
   border: 1px solid rgba(0, 89, 179, 0.22);
   box-shadow:
@@ -712,9 +712,9 @@
 }
 
 .intro-site__mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -740,12 +740,13 @@
 .intro-site__kicker {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 8px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.09em;
   color: #0059B3;
+  white-space: nowrap;
 }
 
 .intro-site__dot {
@@ -758,7 +759,7 @@
 }
 
 .intro-site__domain {
-  font-size: 13.5px;
+  font-size: clamp(12px, 0.92vw, 13.5px);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.18;
@@ -769,9 +770,9 @@
 }
 
 .intro-site__sub {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 500;
-  line-height: 1.24;
+  line-height: 1.22;
   color: #52617A;
   white-space: nowrap;
   overflow: hidden;
@@ -779,8 +780,8 @@
 }
 
 .intro-site__arrow {
-  width: 26px;
-  height: 26px;
+  width: 23px;
+  height: 23px;
   border-radius: 50%;
   flex-shrink: 0;
   display: grid;

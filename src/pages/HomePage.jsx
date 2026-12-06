@@ -108,7 +108,7 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
               title="Open testerscan.me"
             >
               <span className="intro-site__mark" aria-hidden="true">
-                <TesterScanLogo size={24} />
+                <TesterScanLogo size={21} />
               </span>
               <span className="intro-site__body">
                 <span className="intro-site__kicker">
@@ -116,10 +116,10 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
                   <span>LIVE SYSTEM</span>
                 </span>
                 <strong className="intro-site__domain">testerscan.me</strong>
-                <span className="intro-site__sub">Web Security Scanner</span>
+                <span className="intro-site__sub">Security Scanner</span>
               </span>
               <span className="intro-site__arrow" aria-hidden="true">
-                <ArrowUpRightIcon size={14} />
+                <ArrowUpRightIcon size={13} />
               </span>
             </a>
 
