@@ -2,7 +2,14 @@ import React from 'react';
 import { FileText, ChevronRight, ShieldCheck } from 'lucide-react';
 import { Link } from '../lib/router';
 import { PROFILE } from '../data/site';
-import { GitHubIcon, LinkedInIcon, MailSolidIcon, CodeBracketIcon } from './Icons';
+import {
+  ArrowUpRightIcon,
+  CodeBracketIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  MailSolidIcon,
+  TesterScanLogo
+} from './Icons';
 
 const EXPLORE = [
   {
@@ -89,6 +96,29 @@ export default function MobileHome({ onOpenResume }) {
           I build full-stack web apps, REST APIs and mobile apps — from the database schema to the live deploy.
         </p>
 
+        <a
+          href="https://testerscan.me"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="intro-site intro-site--mobile"
+          aria-label="Open testerscan.me — Earl's live website security scanner"
+        >
+          <span className="intro-site__mark" aria-hidden="true">
+            <TesterScanLogo size={25} />
+          </span>
+          <span className="intro-site__body">
+            <span className="intro-site__kicker">
+              <i className="intro-site__dot" />
+              <span>LIVE SYSTEM</span>
+            </span>
+            <strong className="intro-site__domain">testerscan.me</strong>
+            <span className="intro-site__sub">Website Security Scanner</span>
+          </span>
+          <span className="intro-site__arrow" aria-hidden="true">
+            <ArrowUpRightIcon size={15} />
+          </span>
+        </a>
+
         <SocialRow />
 
         <div className="mhero__cta">
@@ -100,27 +130,6 @@ export default function MobileHome({ onOpenResume }) {
             <span>Resume / CV</span>
           </button>
         </div>
-      </section>
-
-      <section className="msec" aria-label="Featured live system">
-        <h3 className="msec__label">
-          <span className="msec__num">LIVE</span>
-          <span className="msec__text">FEATURED PROJECT</span>
-          <i className="msec__rule" />
-        </h3>
-
-        <a
-          href="https://TesterScan.me"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mcert mproject-live"
-        >
-          <span className="mcert__media mproject-live__media">
-            <img src="./projects/testerscan-home.svg" alt="TesterScan official system logo" />
-          </span>
-          <strong className="mcert__title">TesterScan — Website Security Scanner</strong>
-          <span className="mcert__meta">HTTPS · Security Headers · Public DNS · Tap to visit TesterScan.me</span>
-        </a>
       </section>
 
       <section className="msec" aria-label="Explore">

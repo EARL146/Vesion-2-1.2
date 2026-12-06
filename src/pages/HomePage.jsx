@@ -1,15 +1,19 @@
 import React from 'react';
 import { FileText, Globe, Server, Database, Smartphone, Workflow } from 'lucide-react';
-import { Link, useRouter } from '../lib/router';
+import { Link } from '../lib/router';
 import { HOME, PROFILE, TOOLS } from '../data/site';
-import { ArrowUpRightIcon, BrandIcon, CardSquircleIcon, VerifiedBadge } from '../components/Icons';
+import {
+  ArrowUpRightIcon,
+  BrandIcon,
+  CardSquircleIcon,
+  TesterScanLogo,
+  VerifiedBadge
+} from '../components/Icons';
 import MobileHome from '../components/MobileHome';
 
-const TESTERSCAN_URL = 'https://TesterScan.me';
+const TESTERSCAN_URL = 'https://testerscan.me';
 
 export default function HomePage({ onOpenResume, onOpenProject }) {
-  const { navigate } = useRouter();
-
   return (
     <section className="home" aria-label="Home overview">
       <MobileHome onOpenResume={onOpenResume} />
@@ -96,6 +100,30 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
             </div>
 
             <a
+              href={TESTERSCAN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="intro-site"
+              aria-label="Open testerscan.me — Earl's live website security scanner"
+              title="Open testerscan.me"
+            >
+              <span className="intro-site__mark" aria-hidden="true">
+                <TesterScanLogo size={24} />
+              </span>
+              <span className="intro-site__body">
+                <span className="intro-site__kicker">
+                  <i className="intro-site__dot" />
+                  <span>LIVE SYSTEM</span>
+                </span>
+                <strong className="intro-site__domain">testerscan.me</strong>
+                <span className="intro-site__sub">Web Security Scanner</span>
+              </span>
+              <span className="intro-site__arrow" aria-hidden="true">
+                <ArrowUpRightIcon size={14} />
+              </span>
+            </a>
+
+            <a
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
@@ -107,19 +135,7 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
           </div>
 
           {/* 2. Top-Middle Wide Card: Projects */}
-          <div
-            role="link"
-            tabIndex={0}
-            aria-label="Open Projects page"
-            className="bento-card bento-card--projects"
-            onClick={() => navigate('/projects')}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                navigate('/projects');
-              }
-            }}
-          >
+          <Link to="/projects" className="bento-card bento-card--projects">
             <div className="bento-card__copy">
               <div className="bento-card__head">
                 <CardSquircleIcon kind="projects" />
@@ -128,54 +144,36 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
               <p className="bento-card__desc">
                 Web apps, APIs and mobile builds crafted to solve real problems.
               </p>
-
-              <a
-                href={TESTERSCAN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="home-live-pill"
-                onClick={(e) => e.stopPropagation()}
-                onKeyDown={(e) => e.stopPropagation()}
-                title="Visit TesterScan.me live system"
-              >
-                <img src="./tech-logos/testerscan.svg" alt="" width="18" height="18" />
-                <span>TesterScan.me</span>
-                <ArrowUpRightIcon size={13} />
-              </a>
             </div>
 
-            <div className="bento-shots">
-              <a
-                href={TESTERSCAN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bento-win bento-win--top bento-win--testerscan"
-                onClick={(e) => e.stopPropagation()}
-                onKeyDown={(e) => e.stopPropagation()}
-                aria-label="Open TesterScan.me live website"
-                title="Open TesterScan.me"
-              >
-                <div className="bento-win__bar">
-                  <i /><i /><i />
-                  <span className="bento-win__url">testerscan.me</span>
-                </div>
-                <img src="./projects/testerscan-home.svg" alt="TesterScan official system logo" />
-              </a>
-
+            <div className="bento-shots" aria-hidden="true">
               <div
-                className="bento-win bento-win--bottom"
+                className="bento-win bento-win--top"
                 onClick={(e) => {
-                  e.stopPropagation();
+                  e.preventDefault();
                   onOpenProject('motofix');
                 }}
               >
                 <div className="bento-win__bar">
                   <i /><i /><i />
                 </div>
-                <img src="./projects/motofix.png" alt="MotoFix project preview" />
+                <img src="./projects/motofix.png" alt="" />
+              </div>
+
+              <div
+                className="bento-win bento-win--bottom"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenProject('pharmacare');
+                }}
+              >
+                <div className="bento-win__bar">
+                  <i /><i /><i />
+                </div>
+                <img src="./projects/pharmacare.png" alt="" />
               </div>
             </div>
-          </div>
+          </Link>
 
           {/* 3. Top-Right Card: Core Stack / Dev Lab */}
           <Link to="/lab" className="bento-card bento-card--builds">

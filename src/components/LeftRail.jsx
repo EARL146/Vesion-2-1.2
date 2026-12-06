@@ -16,13 +16,15 @@ import MobileNav from './MobileNav';
 export default function LeftRail({ visitorCount, onOpenResume }) {
   const { theme, toggleTheme } = useTheme();
 
-  const visitsLabel =
-    visitorCount && visitorCount > 0 ? `${visitorCount.toLocaleString()} visits` : 'Davao, PH';
+  const hasCount = Number.isSafeInteger(visitorCount) && visitorCount >= 0;
+  const visitsLabel = hasCount
+    ? `${visitorCount.toLocaleString()} ${visitorCount === 1 ? 'visit' : 'visits'}`
+    : 'Davao, PH';
 
   return (
     <>
       {/* Mobile / Tablet compact top bar + drawer (< 1100px) */}
-      <MobileNav onOpenResume={onOpenResume} />
+      <MobileNav visitorCount={visitorCount} onOpenResume={onOpenResume} />
 
       {/* Desktop Left Sticky Rail (>= 1100px) */}
       <aside className="rail" aria-label="Primary sidebar">
@@ -38,8 +40,12 @@ export default function LeftRail({ visitorCount, onOpenResume }) {
 
           <p className="rail__handle">
             <span>{PROFILE.handle}</span>
-            <span className="rail__visits" title="Portfolio page visits">
-              {visitsLabel}
+            <span
+              className={`rail__visits ${hasCount ? 'rail__visits--live' : ''}`}
+              title="Total portfolio visits"
+            >
+              {hasCount && <i className="rail__visits-dot" aria-hidden="true" />}
+              <span>{visitsLabel}</span>
             </span>
           </p>
 

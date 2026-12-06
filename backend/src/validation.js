@@ -65,6 +65,7 @@ export function checkOrigin(request, allowedOrigin) {
     allowedOrigin,
     'https://earlnis.dev',
     'https://www.earlnis.dev',
+    'https://earl146.github.io',
     'http://localhost:3000',
     'http://localhost:5173'
   ].filter(Boolean);
@@ -72,11 +73,18 @@ export function checkOrigin(request, allowedOrigin) {
   return allowed.includes(origin);
 }
 
+export function checkViewsOrigin(request, allowedOrigin) {
+  const origin = request.headers.get('Origin');
+  if (!origin) return true;
+  if (checkOrigin(request, allowedOrigin)) return true;
+  return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+}
+
 export function getCorsHeaders(request, allowedOrigin) {
   const origin = request.headers.get('Origin') || allowedOrigin || 'https://earlnis.dev';
   return {
     'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Accept',
     'Access-Control-Max-Age': '86400'
   };

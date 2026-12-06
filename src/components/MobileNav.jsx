@@ -6,10 +6,11 @@ import { NAV, PROFILE } from '../data/site';
 import { LinkedInIcon, GitHubIcon, MailSolidIcon, CodeBracketIcon } from './Icons';
 
 /* Compact top bar + slide-in drawer used below 1100px (BrewedOps v3 mobile shell) */
-export default function MobileNav({ onOpenResume }) {
+export default function MobileNav({ visitorCount, onOpenResume }) {
   const [open, setOpen] = useState(false);
   const { path } = useRouter();
   const { theme, toggleTheme } = useTheme();
+  const hasCount = Number.isSafeInteger(visitorCount) && visitorCount >= 0;
 
   useEffect(() => {
     setOpen(false);
@@ -43,7 +44,15 @@ export default function MobileNav({ onOpenResume }) {
           </span>
           <span className="pbar__who">
             <span className="pbar__name">{PROFILE.name}</span>
-            <span className="pbar__handle">{PROFILE.handle}</span>
+            <span className="pbar__handle">
+              <span>{PROFILE.handle}</span>
+              {hasCount && (
+                <span className="pbar__visits">
+                  {' · '}
+                  {visitorCount.toLocaleString()} {visitorCount === 1 ? 'visit' : 'visits'}
+                </span>
+              )}
+            </span>
           </span>
         </Link>
 

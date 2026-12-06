@@ -17,13 +17,28 @@ import CertificatesPage from './pages/CertificatesPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 
-const VIEW_COUNTER_API = 'https://page-views-api.ratneshc.com/api/v1';
-const VIEW_COUNTER_SITE = 'earlnis.dev';
-const VIEW_COUNTER_PATH = '/';
+const VIEW_COUNTER_API = (
+  import.meta.env.VITE_CONTACT_API_URL ||
+  'https://earlnis-contact-worker.earlypajo.workers.dev'
+).replace(/\/+$/, '');
+const FALLBACK_COUNTER_BASE = 'https://abacus.jasoncameron.dev';
+const VIEWS_STORAGE_KEY = 'earlnis_cached_views';
+
+function getInitialCachedViews() {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(VIEWS_STORAGE_KEY);
+    if (raw === null) return null;
+    const parsed = Number.parseInt(raw, 10);
+    return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
+  } catch {
+    return null;
+  }
+}
 
 export default function App() {
   const { path } = useRouter();
-  const [visitorCount, setVisitorCount] = useState(null);
+  const [visitorCount, setVisitorCount] = useState(getInitialCachedViews);
   const [activeProjectId, setActiveProjectId] = useState(null);
   const [activeCertIndex, setActiveCertIndex] = useState(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -41,36 +56,53 @@ export default function App() {
     const isLocal =
       import.meta.env.DEV || host === 'localhost' || host === '127.0.0.1' || host === '::1';
 
-    const params = new URLSearchParams({ site: VIEW_COUNTER_SITE, path: VIEW_COUNTER_PATH });
-    const query = params.toString();
-
-    const readGlobalViews = async () => {
+    const saveViews = (views) => {
+      if (!active || !Number.isSafeInteger(views) || views < 0) return;
+      setVisitorCount(views);
       try {
-        const res = await fetch(`${VIEW_COUNTER_API}/views?${query}`, { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-        const views = Number(data.views);
-        if (active && Number.isSafeInteger(views) && views >= 0) {
-          setVisitorCount(views);
+        window.localStorage.setItem(VIEWS_STORAGE_KEY, String(views));
+      } catch {
+        // Ignore storage quota / privacy mode errors.
+      }
+    };
+
+    const syncGlobalViews = async (trackVisit) => {
+      try {
+        const res = await fetch(`${VIEW_COUNTER_API}/api/views`, {
+          method: trackVisit ? 'POST' : 'GET',
+          cache: 'no-store',
+          keepalive: trackVisit
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const views = Number(data.views);
+          if (Number.isSafeInteger(views) && views >= 0) {
+            saveViews(views);
+            return;
+          }
         }
       } catch {
-        // Keep fallback label when offline.
+        // Fall through to backup counter.
       }
-    };
 
-    const run = async () => {
-      if (!isLocal) {
-        try {
-          await fetch(`${VIEW_COUNTER_API}/track?${query}`, { cache: 'no-store', keepalive: true });
-        } catch {
-          // Ignore tracking error and still read total.
+      try {
+        const mode = trackVisit ? 'hit' : 'get';
+        const res = await fetch(`${FALLBACK_COUNTER_BASE}/${mode}/earlnis.dev/visits`, {
+          cache: 'no-store'
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        const views = Number(data.value);
+        if (Number.isSafeInteger(views) && views >= 0) {
+          saveViews(views);
         }
+      } catch {
+        // Keep cached or fallback label when offline.
       }
-      await readGlobalViews();
     };
 
-    run();
-    const timer = window.setInterval(readGlobalViews, 60000);
+    syncGlobalViews(!isLocal);
+    const timer = window.setInterval(() => syncGlobalViews(false), 60000);
     return () => {
       active = false;
       window.clearInterval(timer);

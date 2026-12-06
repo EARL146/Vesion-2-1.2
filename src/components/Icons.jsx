@@ -110,6 +110,30 @@ export function ArrowUpRightIcon({ size = 15 }) {
   );
 }
 
+/* Official TesterScan (testerscan.me) shield-circuit vector mark */
+export function TesterScanLogo({ size = 24 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path
+        d="M60 7 101 24v30c0 27-17 47-41 60C36 101 19 81 19 54V24L60 7Z"
+        stroke="#F4F4F2"
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
+      <g stroke="#F4F4F2" strokeWidth="5.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="m27 63 22-22h11l13-13" />
+        <path d="m33 79 22-22h20l10 0" />
+        <path d="m43 92 17-16h13" />
+      </g>
+      <g stroke="#F4F4F2" strokeWidth="5">
+        <circle cx="79" cy="23" r="8" />
+        <circle cx="88" cy="57" r="8" />
+        <circle cx="81" cy="76" r="8" />
+      </g>
+    </svg>
+  );
+}
+
 /* Renders simple-icons objects, 'java' string, or { src, icon } objects */
 export function BrandIcon({ item, size = 20, forceLight = false }) {
   if (!item) return null;

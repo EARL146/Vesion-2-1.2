@@ -83,15 +83,46 @@
   }
 
   .rail__handle {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
     margin-top: 4px;
     font-size: 14px;
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
 
-  .rail__visits::before {
-    content: ' · ';
+  .rail__visits {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .rail__visits:not(.rail__visits--live)::before {
+    content: '·';
+    margin-right: 2px;
     color: var(--muted);
+  }
+
+  .rail__visits--live {
+    padding: 2px 8px 2px 6px;
+    border-radius: var(--radius-pill);
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .rail__visits-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.2);
+    flex-shrink: 0;
   }
 
   .rail__actions {
@@ -560,9 +591,9 @@
 
 .intro-tile__photo-frame {
   position: relative;
-  width: clamp(126px, 17vh, 176px);
+  width: clamp(112px, 15.2vh, 158px);
   aspect-ratio: 1;
-  margin-top: 4px;
+  margin-top: 2px;
   padding: 4px;
   border-radius: 24px;
   border: 1.5px solid rgba(0, 89, 179, 0.42);
@@ -650,8 +681,126 @@
   font-weight: 700;
 }
 
+/* Signature Live Website Card inside Identity Tile (testerscan.me) */
+.intro-site {
+  position: relative;
+  width: min(100%, 242px);
+  margin-top: 6px;
+  padding: 8px 10px 8px 9px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F6FAFF 100%);
+  border: 1px solid rgba(0, 89, 179, 0.22);
+  box-shadow:
+    0 12px 24px -16px rgba(11, 30, 63, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  text-align: left;
+  transition:
+    transform var(--dur-med) var(--ease-spring),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.intro-site:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 89, 179, 0.48);
+  box-shadow:
+    0 18px 30px -18px rgba(0, 89, 179, 0.42),
+    inset 0 1px 0 #FFFFFF;
+}
+
+.intro-site__mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 28% 20%, #1B2E52 0%, #091224 66%, #060B16 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 8px 16px -8px rgba(6, 12, 26, 0.65);
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+
+.intro-site:hover .intro-site__mark {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.intro-site__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.intro-site__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #0059B3;
+}
+
+.intro-site__dot {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+  flex-shrink: 0;
+}
+
+.intro-site__domain {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  color: #0B1E3F;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.intro-site__sub {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.24;
+  color: #52617A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.intro-site__arrow {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 89, 179, 0.09);
+  color: #0059B3;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-med) var(--ease-spring);
+}
+
+.intro-site:hover .intro-site__arrow {
+  background: #0059B3;
+  color: #FFFFFF;
+  transform: translate(1.5px, -1.5px);
+}
+
 .intro-tile__foot {
-  margin-top: 8px;
+  margin-top: 6px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -735,40 +884,6 @@
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: 14px;
   align-items: stretch;
-  cursor: pointer;
-}
-
-.bento-card--projects .bento-card__copy {
-  display: flex;
-  flex-direction: column;
-}
-
-.home-live-pill {
-  margin-top: auto;
-  padding: 5px 11px 5px 6px;
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  border-radius: var(--radius-pill);
-  background: var(--white);
-  color: var(--navy);
-  font-size: 12px;
-  font-weight: 700;
-  box-shadow: inset 0 0 0 1px var(--line-strong), 0 6px 14px -10px rgba(6, 12, 26, 0.45);
-  transition: transform var(--dur-med) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-out);
-}
-
-.home-live-pill img {
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
-  flex-shrink: 0;
-}
-
-.home-live-pill:hover {
-  transform: translateY(-2px);
-  box-shadow: inset 0 0 0 1px var(--accent), 0 10px 20px -12px rgba(var(--accent-rgb), 0.55);
 }
 
 @media (max-width: 600px) {
@@ -825,54 +940,6 @@
   height: 82px;
   object-fit: cover;
   object-position: top center;
-}
-
-.bento-win--testerscan {
-  display: block;
-  background: #070808;
-  box-shadow:
-    inset 0 0 0 1px rgba(244, 244, 242, 0.16),
-    0 14px 26px -16px rgba(6, 12, 26, 0.65);
-}
-
-.bento-win--testerscan:hover {
-  transform: translateY(-3px) scale(1.015) !important;
-  box-shadow:
-    inset 0 0 0 1px rgba(18, 220, 203, 0.55),
-    0 18px 30px -16px rgba(6, 12, 26, 0.75);
-}
-
-.bento-win--testerscan .bento-win__bar {
-  background: #111417;
-  border-bottom-color: rgba(244, 244, 242, 0.1);
-}
-
-.bento-win--testerscan .bento-win__bar i:nth-child(1) {
-  background: #FF5F57;
-}
-
-.bento-win--testerscan .bento-win__bar i:nth-child(2) {
-  background: #FEBC2E;
-}
-
-.bento-win--testerscan .bento-win__bar i:nth-child(3) {
-  background: #28C840;
-}
-
-.bento-win__url {
-  margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: rgba(244, 244, 242, 0.72);
-}
-
-.bento-win--testerscan img {
-  display: block;
-  object-fit: cover;
-  object-position: center;
-  background: #070808;
 }
 
 /* Dev Lab / Builds Card on Home */
