@@ -102,6 +102,27 @@ export default function MobileHome({ onOpenResume }) {
         </div>
       </section>
 
+      <section className="msec" aria-label="Featured live system">
+        <h3 className="msec__label">
+          <span className="msec__num">LIVE</span>
+          <span className="msec__text">FEATURED PROJECT</span>
+          <i className="msec__rule" />
+        </h3>
+
+        <a
+          href="https://TesterScan.me"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mcert mproject-live"
+        >
+          <span className="mcert__media mproject-live__media">
+            <img src="./projects/testerscan-home.svg" alt="TesterScan official system logo" />
+          </span>
+          <strong className="mcert__title">TesterScan — Website Security Scanner</strong>
+          <span className="mcert__meta">HTTPS · Security Headers · Public DNS · Tap to visit TesterScan.me</span>
+        </a>
+      </section>
+
       <section className="msec" aria-label="Explore">
         <h3 className="msec__label">
           <span className="msec__num">01-05</span>
