@@ -17,9 +17,6 @@ export default function LeftRail({ visitorCount, onOpenResume }) {
   const { theme, toggleTheme } = useTheme();
 
   const hasCount = Number.isSafeInteger(visitorCount) && visitorCount >= 0;
-  const visitsLabel = hasCount
-    ? `${visitorCount.toLocaleString()} ${visitorCount === 1 ? 'visit' : 'visits'}`
-    : 'Davao, PH';
 
   return (
     <>
@@ -40,13 +37,11 @@ export default function LeftRail({ visitorCount, onOpenResume }) {
 
           <p className="rail__handle">
             <span>{PROFILE.handle}</span>
-            <span
-              className={`rail__visits ${hasCount ? 'rail__visits--live' : ''}`}
-              title="Total portfolio visits"
-            >
-              {hasCount && <i className="rail__visits-dot" aria-hidden="true" />}
-              <span>{visitsLabel}</span>
-            </span>
+            {hasCount && (
+              <span className="rail__visits" title="Unique visitors to this site">
+                {visitorCount.toLocaleString()} {visitorCount === 1 ? 'visit' : 'visits'}
+              </span>
+            )}
           </p>
 
           <div className="rail__actions">

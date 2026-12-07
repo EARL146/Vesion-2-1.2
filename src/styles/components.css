@@ -83,46 +83,15 @@
   }
 
   .rail__handle {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 7px;
     margin-top: 4px;
     font-size: 14px;
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
 
-  .rail__visits {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .rail__visits:not(.rail__visits--live)::before {
-    content: '·';
-    margin-right: 2px;
+  .rail__visits::before {
+    content: ' · ';
     color: var(--muted);
-  }
-
-  .rail__visits--live {
-    padding: 2px 8px 2px 6px;
-    border-radius: var(--radius-pill);
-    background: var(--tint);
-    box-shadow: inset 0 0 0 1px var(--line);
-    color: var(--navy);
-    font-size: 12px;
-    font-weight: 600;
-  }
-
-  .rail__visits-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #10B981;
-    box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.2);
-    flex-shrink: 0;
   }
 
   .rail__actions {
