@@ -703,28 +703,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 1px;
-}
-
-.intro-site__kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  color: #0059B3;
-  white-space: nowrap;
-}
-
-.intro-site__dot {
-  width: 5.5px;
-  height: 5.5px;
-  border-radius: 50%;
-  background: #10B981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-  flex-shrink: 0;
+  gap: 2px;
 }
 
 .intro-site__domain {

@@ -111,10 +111,6 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
                 <TesterScanLogo size={21} />
               </span>
               <span className="intro-site__body">
-                <span className="intro-site__kicker">
-                  <i className="intro-site__dot" />
-                  <span>LIVE SYSTEM</span>
-                </span>
                 <strong className="intro-site__domain">testerscan.me</strong>
                 <span className="intro-site__sub">Security Scanner</span>
               </span>

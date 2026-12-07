@@ -550,10 +550,6 @@
     box-shadow: inset 0 0 0 1px var(--line), 0 14px 28px -18px rgba(6, 12, 26, 0.42);
   }
 
-  .intro-site--mobile .intro-site__kicker {
-    color: var(--accent-ink);
-  }
-
   .intro-site--mobile .intro-site__domain {
     font-size: 14.5px;
     color: var(--navy);

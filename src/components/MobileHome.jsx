@@ -107,10 +107,6 @@ export default function MobileHome({ onOpenResume }) {
             <TesterScanLogo size={25} />
           </span>
           <span className="intro-site__body">
-            <span className="intro-site__kicker">
-              <i className="intro-site__dot" />
-              <span>LIVE SYSTEM</span>
-            </span>
             <strong className="intro-site__domain">testerscan.me</strong>
             <span className="intro-site__sub">Website Security Scanner</span>
           </span>
