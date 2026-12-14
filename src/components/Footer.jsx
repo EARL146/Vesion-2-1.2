@@ -13,8 +13,13 @@ export default function Footer() {
           <div className="footer-avatar-wrap">
             <div className="footer-emblem">EP</div>
             <div>
-              <h4 className="footer-name">Earlnis Willan Agang Pajo</h4>
-              <p className="footer-sub">Portfolio Version 2.0 · Full-Stack Web Development & Modern Apps</p>
+              <h4 className="footer-name">Earlnis Willan A. Pajo (Earlnis Pajo)</h4>
+              <p className="footer-sub">
+                Official Portfolio · Owner of{' '}
+                <a href="https://testerscan.me/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>
+                  TesterScan.me
+                </a>
+              </p>
             </div>
           </div>
         </div>
@@ -79,7 +84,10 @@ export default function Footer() {
 
       <div className="footer-bottom-row">
         <p className="footer-copyright">
-          © {new Date().getFullYear()} Earlnis Willan Agang Pajo. Portfolio V1 & V2 · Three.js WebGL & Bento Grid.
+          © {new Date().getFullYear()} Earlnis Willan A. Pajo (Earlnis Pajo) · Owner of{' '}
+          <a href="https://testerscan.me/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>
+            TesterScan.me
+          </a>
         </p>
         <div className="footer-deploy-pill">
           <span className="deploy-dot" />

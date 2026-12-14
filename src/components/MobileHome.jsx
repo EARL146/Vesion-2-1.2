@@ -44,8 +44,8 @@ const EXPLORE = [
     n: '05',
     label: 'About',
     path: '/about',
-    title: "Hi, I'm Earl.",
-    desc: 'BSIT student at Legacy Compostela College, Davao de Oro.'
+    title: 'Earlnis Willan A. Pajo',
+    desc: 'Also known as Earlnis Pajo · Owner of TesterScan.me · BSIT student.'
   }
 ];
 
@@ -85,30 +85,30 @@ export default function MobileHome({ onOpenResume }) {
           <img src={PROFILE.mobilePhoto} alt={`Portrait of ${PROFILE.name}`} />
         </div>
 
-        <span className="mhero__kicker">FULL-STACK DEVELOPER · BSIT</span>
+        <span className="mhero__kicker">OWNER OF TESTERSCAN.ME</span>
         <h2 className="mhero__title">
-          <span>Thoughtful code.</span>
+          <span>Earlnis Willan A. Pajo</span>
           <span>
-            Built to <em>last.</em>
+            Also known as <em>Earlnis Pajo</em>
           </span>
         </h2>
         <p className="mhero__lede">
-          I build full-stack web apps, REST APIs and mobile apps — from the database schema to the live deploy.
+          Official personal portfolio of Earlnis Willan A. Pajo (Earlnis Pajo), Owner of TesterScan.me. Explore real web platforms, backend systems, mobile apps, and verified credentials.
         </p>
 
         <a
-          href="https://testerscan.me"
+          href="https://testerscan.me/"
           target="_blank"
           rel="noopener noreferrer"
           className="intro-site intro-site--mobile"
-          aria-label="Open testerscan.me — Earl's live website security scanner"
+          aria-label="Open testerscan.me — Official platform owned by Earlnis Pajo"
         >
           <span className="intro-site__mark" aria-hidden="true">
             <TesterScanLogo size={25} />
           </span>
           <span className="intro-site__body">
             <strong className="intro-site__domain">testerscan.me</strong>
-            <span className="intro-site__sub">Website Security Scanner</span>
+            <span className="intro-site__sub">Owned by Earlnis Pajo</span>
           </span>
           <span className="intro-site__arrow" aria-hidden="true">
             <ArrowUpRightIcon size={15} />

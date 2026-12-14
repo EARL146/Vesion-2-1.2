@@ -36,7 +36,7 @@ export default function LeftRail({ visitorCount, onOpenResume }) {
           </h1>
 
           <p className="rail__handle">
-            <span>{PROFILE.handle}</span>
+            <span>{PROFILE.role}</span>
             {hasCount && (
               <span className="rail__visits" title="Unique visitors to this site">
                 {visitorCount.toLocaleString()} {visitorCount === 1 ? 'visit' : 'visits'}

@@ -50,16 +50,16 @@ export default function BentoGrid() {
             <span className="ph-time-tag">Compostela, Davao de Oro • {timeStr || 'GMT+8'}</span>
           </div>
 
-          <p className="hero-role-label">Full-Stack Developer &amp; Systems Automation · BSIT Student</p>
+          <p className="hero-role-label">Owner of TesterScan.me · BSIT Student</p>
           <h2 className="bento-hero-headline">
-            Hi, I'm <span className="highlight-text">Earl Willan</span>.
+            <span className="highlight-text">Earlnis Willan A. Pajo</span>
           </h2>
           <p className="bento-hero-tagline">
-            Thoughtful development, one project at a time. Technology with purpose.
+            Also known as Earlnis Pajo · Owner of TesterScan.me
           </p>
 
           <p className="bento-hero-body">
-            BSIT student and full-stack software engineer whose coding journey started in 2025 during Senior High School (TVL-ICT: Computer Programming strand, where I learned VB.NET and simple websites in Grade 11, and HTML, CSS, JavaScript, PHP, and phpMyAdmin/MySQL in Grade 12). From creating foundational projects then to architecting production-ready full-stack applications today with Java 21, Spring Boot, Node.js, Express.js, and MySQL.
+            Official personal portfolio of Earlnis Willan A. Pajo (Earlnis Pajo), Owner of <a href="https://testerscan.me/" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>TesterScan.me</a>, and BSIT student at Legacy Compostela College whose work started in 2025. Building practical web systems, REST APIs, relational databases, and mobile applications with Java 21, Spring Boot, Node.js, Express.js, React, and MySQL.
           </p>
 
           <div className="bento-hero-actions">
@@ -102,18 +102,18 @@ export default function BentoGrid() {
           <div className="about-card-split">
             <div className="about-photo-wrapper">
               <img 
-                src="./portrait-nobg.png" 
-                alt="Earlnis Willan Pajo" 
+                src="/portrait-nobg.png" 
+                alt="Earlnis Willan A. Pajo (Earlnis Pajo) — Owner of TesterScan.me" 
                 className="about-portrait-img"
               />
-              <span className="about-photo-tag">Developer</span>
+              <span className="about-photo-tag">Owner · TesterScan.me</span>
             </div>
             <div className="about-text-content">
               <div className="bento-card-icon-header">
                 <span className="card-kicker">About Me</span>
               </div>
-              <h3 className="bento-card-title">Earlnis Willan Agang Pajo</h3>
-              <p className="about-location">Legacy Compostela College · Philippines</p>
+              <h3 className="bento-card-title">Earlnis Willan A. Pajo</h3>
+              <p className="about-location">Also known as Earlnis Pajo · Owner of TesterScan.me</p>
               <p className="about-bio-text">
                 Started coding in 2025 in Senior High School (TVL-ICT: Computer Programming), building desktop systems in VB.NET (Grade 11) and dynamic web apps with PHP, JS, and phpMyAdmin/MySQL (Grade 12). Now advancing as a BSIT undergraduate engineering scalable systems for businesses and clients.
               </p>

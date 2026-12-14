@@ -20,17 +20,17 @@ import { ArrowUpRightIcon, BrandIcon } from '../components/Icons';
 const CAPABILITIES = [
   {
     num: '01',
-    title: 'Full-Stack Web Developer',
+    title: 'Owner of TesterScan.me',
     icons: [siHtml5, siJavascript, siNodedotjs]
   },
   {
     num: '02',
-    title: 'Java 21 & Spring Boot Backend',
+    title: 'Java 21 & Spring Boot Systems',
     icons: ['java', siSpringboot, siMysql]
   },
   {
     num: '03',
-    title: 'Flutter & Dart Mobile Developer',
+    title: 'Flutter & Dart Mobile Apps',
     icons: [siFlutter, siDart, siPhp]
   },
   {
@@ -42,29 +42,31 @@ const CAPABILITIES = [
 
 export default function AboutPage() {
   return (
-    <section className="page-view page-about" aria-label="About Earl Willan Pajo">
+    <section className="page-view page-about" aria-label="About Earlnis Willan A. Pajo (Earlnis Pajo)">
       <header className="view__head">
-        <span className="view__eyebrow">ABOUT</span>
-        <h2 className="view__title">Hi, I&apos;m Earl.</h2>
+        <span className="view__eyebrow">ABOUT · OWNER OF TESTERSCAN.ME</span>
+        <h2 className="view__title">Earlnis Willan A. Pajo</h2>
         <p className="view__lede">
-          I build full-stack web apps, backend APIs and mobile interfaces with purpose and clean structure.
+          Also known as <strong>Earlnis Pajo</strong> — <strong>Owner of TesterScan.me</strong>. Official personal portfolio at earlnis.dev.
         </p>
       </header>
 
       <div className="sweep-glass agrid__shell">
         <div className="agrid__copy">
           <h3 className="agrid__lead">
-            <strong>I started coding in 2025 in Senior High School,</strong>{' '}
+            <strong>Earlnis Willan A. Pajo (Earlnis Pajo) is the Owner of TesterScan.me,</strong>{' '}
             <span>
-              learning VB.NET, PHP and MySQL from the ground up. Now I build full-stack systems end to end.
+              a read-only public website security configuration assessment platform at{' '}
+              <a href="https://testerscan.me/" target="_blank" rel="noopener noreferrer" className="agrid__link">testerscan.me</a>.
             </span>
           </h3>
 
           <p className="agrid__note">
-            <strong>Legacy Compostela College</strong> is where I&apos;m advancing as a BSIT student after
-            completing the TVL-ICT Computer Programming strand. Every build in my{' '}
-            <Link to="/projects" className="agrid__link">project archive</Link> — from Java Spring Boot
-            ordering platforms to Flutter mobile apps — was built hands-on to solve real problems.
+            Based in Compostela, Davao de Oro, Philippines, Earlnis Pajo is a BSIT undergraduate at{' '}
+            <strong>Legacy Compostela College</strong> who began building software projects in 2025 under the
+            TVL-ICT track. Explore his{' '}
+            <Link to="/projects" className="agrid__link">project archive</Link> or verify official ownership details on{' '}
+            <a href="https://testerscan.me/owner/" target="_blank" rel="noopener noreferrer" className="agrid__link">testerscan.me/owner</a>.
           </p>
 
           <ul className="agrid__caps">

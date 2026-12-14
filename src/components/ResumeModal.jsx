@@ -168,10 +168,10 @@ export default function ResumeModal({ isOpen, onClose }) {
           <header className="resume-header">
             <div>
               <h1 id="resume-title" className="resume-name">{PROFILE.fullName}</h1>
-              <p className="resume-subtitle">Full-Stack Web Developer &amp; Software Engineer</p>
+              <p className="resume-subtitle">Also known as {PROFILE.name} · Owner of TesterScan.me</p>
               <div className="resume-journey-pill">
                 <Code2 size={12} />
-                <span>Coding Journey: <strong>Started in 2025 (SHS TVL-ICT) – BSIT Present</strong></span>
+                <span>Official Website: <strong>testerscan.me</strong> · Portfolio: <strong>earlnis.dev</strong></span>
               </div>
             </div>
 
@@ -208,15 +208,16 @@ export default function ResumeModal({ isOpen, onClose }) {
               <span>Professional Summary</span>
             </h2>
             <p className="resume-summary-text">
-              Aspiring Full-Stack Software Engineer and BSIT student whose programming journey began in <strong>2025 during Senior High School under the TVL-ICT Computer Programming Strand</strong>. Built strong foundational skills in Grade 11 with Visual Basic .NET (VB.NET) and foundational web pages, then advanced in Grade 12 to web applications and database systems with HTML5, CSS3, JavaScript, PHP, and phpMyAdmin/MySQL. Currently progressing as a BSIT undergraduate engineering production-grade full-stack architectures, Java 21/Spring Boot backend services, Node.js/Express REST APIs, Flutter mobile apps, and relational database systems with a high commitment to clean code and client satisfaction.
+              <strong>Earlnis Willan A. Pajo</strong> (professionally known as <strong>Earlnis Pajo</strong>) is the{' '}
+              <strong>Owner of TesterScan.me</strong> and a BSIT student at Legacy Compostela College whose technical work began in <strong>2025 during Senior High School (TVL-ICT)</strong>. Built foundational desktop and web systems with Visual Basic .NET, HTML5, CSS3, JavaScript, PHP, and MySQL, and currently creates full-stack web platforms, Java 21/Spring Boot backend services, Node.js/Express REST APIs, Flutter mobile apps, and relational database systems.
             </p>
           </section>
 
-          {/* Developer Experience & Learning Journey */}
+          {/* Technical Experience & Educational Journey */}
           <section className="resume-section">
             <h2 className="resume-section-title">
               <Code2 size={16} />
-              <span>Software Engineering &amp; Educational Journey (2025 – Present)</span>
+              <span>Platform Ownership &amp; Educational Journey (2025 – Present)</span>
             </h2>
 
             {/* College Era */}

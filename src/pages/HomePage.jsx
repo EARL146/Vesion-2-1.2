@@ -85,17 +85,17 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
             </div>
 
             <div className="intro-tile__copy">
-              <span className="intro-tile__kicker">HI, I&apos;M</span>
-              <h3 className="intro-tile__name">{PROFILE.name}</h3>
+              <span className="intro-tile__kicker">OFFICIAL PORTFOLIO</span>
+              <h3 className="intro-tile__name">{PROFILE.fullName}</h3>
               <div className="intro-tile__rule" />
               <p className="intro-tile__roles">
-                FULL-STACK DEV &nbsp;·&nbsp; JAVA &amp; NODE
+                ALSO KNOWN AS EARLNIS PAJO
                 <br />
-                FLUTTER &nbsp;·&nbsp; DAVAO DE ORO
+                <strong>OWNER OF TESTERSCAN.ME</strong>
               </p>
               <p className="intro-tile__quote">
-                <span>Thoughtful code.</span>
-                <strong>Built to last.</strong>
+                <span>Official Platform:</span>
+                <strong>testerscan.me</strong>
               </p>
             </div>
 
@@ -104,15 +104,15 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
               target="_blank"
               rel="noopener noreferrer"
               className="intro-site"
-              aria-label="Open testerscan.me — Earl's live website security scanner"
-              title="Open testerscan.me"
+              aria-label="Open testerscan.me — Official platform owned by Earlnis Pajo"
+              title="Open testerscan.me (Owned by Earlnis Pajo)"
             >
               <span className="intro-site__mark" aria-hidden="true">
                 <TesterScanLogo size={21} />
               </span>
               <span className="intro-site__body">
                 <strong className="intro-site__domain">testerscan.me</strong>
-                <span className="intro-site__sub">Security Scanner</span>
+                <span className="intro-site__sub">Owned by Earlnis Pajo</span>
               </span>
               <span className="intro-site__arrow" aria-hidden="true">
                 <ArrowUpRightIcon size={13} />
@@ -153,7 +153,7 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
                 <div className="bento-win__bar">
                   <i /><i /><i />
                 </div>
-                <img src="./projects/motofix.png" alt="" />
+                <img src="/projects/motofix.png" alt="" />
               </div>
 
               <div
@@ -166,7 +166,7 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
                 <div className="bento-win__bar">
                   <i /><i /><i />
                 </div>
-                <img src="./projects/pharmacare.png" alt="" />
+                <img src="/projects/pharmacare.png" alt="" />
               </div>
             </div>
           </Link>

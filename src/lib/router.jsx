@@ -89,15 +89,60 @@ function getInitialRoute() {
   return normalizeRoute(window.location.pathname);
 }
 
-const ROUTE_TITLES = {
-  '/': 'Earl Willan Pajo — Full-Stack Web Developer & Software Engineer',
-  '/projects': 'Projects — Earl Willan Pajo',
-  '/services': 'Services & Workflow — Earl Willan Pajo',
-  '/lab': 'Dev Lab (Portfolio v1 & v2) — Earl Willan Pajo',
-  '/certificates': 'Verified Certificates — Earl Willan Pajo',
-  '/about': 'About — Earl Willan Pajo',
-  '/contact': 'FAQs & Contact — Earl Willan Pajo'
+const ROUTE_META = {
+  '/': {
+    title: 'Earlnis Pajo (Earlnis Willan A. Pajo) — Official Portfolio · Owner of TesterScan.me',
+    description: 'Official personal portfolio of Earlnis Willan A. Pajo, also known as Earlnis Pajo, Owner of TesterScan.me.',
+    canonical: 'https://earlnis.dev/'
+  },
+  '/projects': {
+    title: 'Projects — Earlnis Pajo Portfolio · Owner of TesterScan.me',
+    description: 'Explore real projects by Earlnis Willan A. Pajo (Earlnis Pajo), Owner of TesterScan.me, including TesterScan.me and web, backend, and mobile builds.',
+    canonical: 'https://earlnis.dev/projects/'
+  },
+  '/services': {
+    title: 'Capabilities & Workflow — Earlnis Pajo · Owner of TesterScan.me',
+    description: 'Technical capabilities and project workflow of Earlnis Willan A. Pajo (Earlnis Pajo), Owner of TesterScan.me.',
+    canonical: 'https://earlnis.dev/services/'
+  },
+  '/lab': {
+    title: 'Portfolio Archive — Earlnis Pajo (earlnis.dev)',
+    description: 'Portfolio Version 1 & Version 2 archive of Earlnis Willan A. Pajo (Earlnis Pajo), Owner of TesterScan.me.',
+    canonical: 'https://earlnis.dev/lab/'
+  },
+  '/certificates': {
+    title: 'Verified Certificates — Earlnis Pajo (Earlnis Willan A. Pajo)',
+    description: 'Verified certificates earned by Earlnis Willan A. Pajo (Earlnis Pajo), Owner of TesterScan.me.',
+    canonical: 'https://earlnis.dev/certificates/'
+  },
+  '/about': {
+    title: 'About Earlnis Pajo (Earlnis Willan A. Pajo) — Owner of TesterScan.me',
+    description: 'Who is Earlnis Pajo? Learn about Earlnis Willan A. Pajo, Owner of TesterScan.me, his profile, education, skills, and official website.',
+    canonical: 'https://earlnis.dev/about/'
+  },
+  '/contact': {
+    title: 'Contact & FAQs — Earlnis Pajo · Owner of TesterScan.me',
+    description: 'Official contact page and FAQs for Earlnis Willan A. Pajo (Earlnis Pajo), Owner of TesterScan.me.',
+    canonical: 'https://earlnis.dev/contact/'
+  }
 };
+
+function syncDocumentSeo(path) {
+  if (typeof document === 'undefined') return;
+  const meta = ROUTE_META[path] || ROUTE_META['/'];
+  document.title = meta.title;
+  const setMeta = (selector, attr, value) => {
+    const el = document.querySelector(selector);
+    if (el && value) el.setAttribute(attr, value);
+  };
+  setMeta('meta[name="description"]', 'content', meta.description);
+  setMeta('meta[property="og:title"]', 'content', meta.title);
+  setMeta('meta[property="og:description"]', 'content', meta.description);
+  setMeta('meta[property="og:url"]', 'content', meta.canonical);
+  setMeta('meta[name="twitter:title"]', 'content', meta.title);
+  setMeta('meta[name="twitter:description"]', 'content', meta.description);
+  setMeta('link[rel="canonical"]', 'href', meta.canonical);
+}
 
 export function RouterProvider({ children }) {
   const [path, setPath] = useState(getInitialRoute);
@@ -133,7 +178,7 @@ export function RouterProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    document.title = ROUTE_TITLES[path] || ROUTE_TITLES['/'];
+    syncDocumentSeo(path);
     const panel = document.getElementById('shell-panel');
     if (panel) panel.scrollTop = 0;
     window.scrollTo(0, 0);

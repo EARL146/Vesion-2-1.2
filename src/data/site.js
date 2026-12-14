@@ -30,47 +30,50 @@ import {
   siObsidian
 } from 'simple-icons';
 
-export const JAVA_LOGO = './tech-logos/java.svg';
-export const VSCODE_LOGO = './tech-logos/vscode.svg';
-export const OMNIROUTE_LOGO = './tech-logos/omniroute.svg';
-export const HERMES_LOGO = './tech-logos/hermes.png';
-export const TERMINAL_LOGO = './tech-logos/terminal.svg';
-export const ANTIGRAVITY_LOGO = './tech-logos/antigravity.png';
+export const JAVA_LOGO = '/tech-logos/java.svg';
+export const VSCODE_LOGO = '/tech-logos/vscode.svg';
+export const OMNIROUTE_LOGO = '/tech-logos/omniroute.svg';
+export const HERMES_LOGO = '/tech-logos/hermes.png';
+export const TERMINAL_LOGO = '/tech-logos/terminal.svg';
+export const ANTIGRAVITY_LOGO = '/tech-logos/antigravity.png';
 
 export const PROFILE = {
-  name: 'Earl Willan Pajo',
-  shortName: 'Earl Pajo',
-  firstName: 'Earl',
-  fullName: 'Earlnis Willan Agang Pajo',
+  name: 'Earlnis Pajo',
+  shortName: 'Earlnis Pajo',
+  firstName: 'Earlnis',
+  fullName: 'Earlnis Willan A. Pajo',
   handle: '@earl146',
-  role: 'Full-Stack Developer',
-  roleLong: 'Full-Stack Developer & BSIT Student',
+  role: 'Owner of TesterScan.me',
+  roleLong: 'Owner of TesterScan.me · BSIT Student',
+  officialWebsite: 'https://testerscan.me/',
+  officialOwnerUrl: 'https://testerscan.me/owner/',
+  portfolioUrl: 'https://earlnis.dev/',
   school: 'Legacy Compostela College',
   location: 'Compostela, Davao de Oro',
   country: 'Philippines',
   timezone: 'Asia/Manila',
   email: 'earlypajo@gmail.com',
-  gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=earlypajo@gmail.com&su=Project%20Inquiry%20via%20Portfolio',
+  gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=earlypajo@gmail.com&su=Inquiry%20via%20Earlnis%20Pajo%20Portfolio',
   github: 'https://github.com/EARL146',
   githubHandle: 'EARL146',
   linkedin: 'https://www.linkedin.com/in/earlnis-pajo-272840432',
   v1: 'https://earl146.github.io/svgportfolio',
   v1Repo: 'https://github.com/EARL146/svgportfolio',
-  avatar: './illustrations/rail-avatar.webp',
-  avatarSmall: './illustrations/rail-avatar-sm.webp',
-  chatAvatar: './illustrations/chat-avatar.webp',
-  photo: './portrait.jpg',
-  mobilePhoto: './illustrations/mobile-portrait-nobg.webp',
-  photoDark: './preview_on_dark.jpg',
-  deskIllustration: './illustrations/about-desk.webp',
+  avatar: '/illustrations/rail-avatar.webp',
+  avatarSmall: '/illustrations/rail-avatar-sm.webp',
+  chatAvatar: '/illustrations/chat-avatar.webp',
+  photo: '/portrait.jpg',
+  mobilePhoto: '/illustrations/mobile-portrait-nobg.webp',
+  photoDark: '/preview_on_dark.jpg',
+  deskIllustration: '/illustrations/about-desk.webp',
   codingSince: 2025
 };
 
 export const HOME = {
-  lines: ['Thoughtful code.', 'Built to last.'],
-  title: 'Thoughtful code. Built to last.',
-  subtitle: 'I build full-stack web apps, REST APIs and mobile apps — from the database schema to the live deploy.',
-  tagline: ['Thoughtful code.', 'Built to last.']
+  lines: ['Earlnis Willan A. Pajo', 'Owner of TesterScan.me'],
+  title: 'Earlnis Pajo — Owner of TesterScan.me.',
+  subtitle: 'Official personal portfolio of Earlnis Willan A. Pajo (also known as Earlnis Pajo), Owner of TesterScan.me. Explore real web platforms, backend systems, mobile apps, and verified credentials.',
+  tagline: ['Earlnis Pajo', 'Owner of TesterScan.me']
 };
 
 /* "Daily drivers" strip on the home page */
@@ -115,11 +118,32 @@ export const STACK_ROWS = [
 
 export const PROJECTS = [
   {
+    id: 'testerscan',
+    title: 'TesterScan (testerscan.me)',
+    subtitle: 'Official platform owned by Earlnis Pajo',
+    category: 'Official Platform',
+    image: '/tech-logos/testerscan.svg',
+    imageAlt: 'TesterScan official shield logo — website security assessment platform owned by Earlnis Willan A. Pajo',
+    github: 'https://github.com/EARL146/TesterScanner-',
+    liveDemo: 'https://testerscan.me/',
+    tech: ['React', 'Cloudflare Workers', 'D1 SQLite', 'HTTPS & DNS'],
+    icons: [siReact, siVite, siNodedotjs],
+    summary:
+      'TesterScan (https://testerscan.me/) is a read-only public website security configuration assessment platform officially owned by Earlnis Willan A. Pajo (Earlnis Pajo).',
+    bullets: [
+      'Official platform owned by Earlnis Willan A. Pajo (Owner of TesterScan.me).',
+      'Inspects public HTTPS transport, HTTP redirects, six core security headers, and public DNS records (A, AAAA, NS, MX, CAA).',
+      'Includes per-account isolated report history, Pro Report-Only CSP templates & secret exposure checks, and Max executive score & ZIP bundles.',
+      'Strictly passive and authorized-target-only: no crawling, port scanning, or exploit testing.'
+    ],
+    layout: 'wide'
+  },
+  {
     id: 'ims',
     title: 'IMS Platform',
     subtitle: 'Inventory, POS & commerce',
     category: 'Business System',
-    image: './projects/ims-preview.svg',
+    image: '/projects/ims-preview.svg',
     imageAlt: 'Illustrated preview of the IMS inventory, procurement and POS platform',
     github: 'https://github.com/EARL146/IMS-System-Flow-and-Architecture-Report',
     tech: ['Java 21', 'Spring Boot 3', 'React', 'TypeScript', 'MySQL 8'],
@@ -139,7 +163,7 @@ export const PROJECTS = [
     title: 'Acadify LMS',
     subtitle: 'Multi-tenant learning platform',
     category: 'Business System',
-    image: './projects/lms-acadify-preview.svg',
+    image: '/projects/lms-acadify-preview.svg',
     imageAlt: 'Illustrated preview of the Acadify learning management system student portal',
     github: 'https://github.com/EARL146/LMS-Acadify-Security-and-Architecture-Audit-',
     tech: ['React 19', 'TypeScript', 'Spring Boot 3.4', 'MySQL 8'],
@@ -159,7 +183,7 @@ export const PROJECTS = [
     title: 'SheetSentry',
     subtitle: 'Spreadsheet validation SaaS',
     category: 'Full-Stack Web',
-    image: './projects/sheetsentry-preview.svg',
+    image: '/projects/sheetsentry-preview.svg',
     imageAlt: 'Illustrated preview of the SheetSentry spreadsheet validation report',
     github: 'https://github.com/EARL146/Sheetsentry',
     tech: ['React', 'TypeScript', 'Express', 'MySQL'],
@@ -179,7 +203,7 @@ export const PROJECTS = [
     title: 'MotoFix',
     subtitle: 'Motorcycle parts e-commerce',
     category: 'Full-Stack Web',
-    image: './projects/motofix.png',
+    image: '/projects/motofix.png',
     github: 'https://github.com/EARL146/motofix_fixed',
     tech: ['Node.js', 'Express.js', 'MySQL'],
     icons: [siNodedotjs, siExpress, siMysql],
@@ -196,7 +220,7 @@ export const PROJECTS = [
     title: 'PharmaCare',
     subtitle: 'Healthcare portal',
     category: 'Full-Stack Web',
-    image: './projects/pharmacare.png',
+    image: '/projects/pharmacare.png',
     github: 'https://github.com/EARL146/01.2',
     tech: ['Next.js', 'TypeScript'],
     icons: [siNextdotjs, siTypescript],
@@ -209,7 +233,7 @@ export const PROJECTS = [
     title: 'BurgerBites',
     subtitle: 'Mobile food ordering',
     category: 'Mobile App',
-    image: './projects/burgerbites.png',
+    image: '/projects/burgerbites.png',
     imagePosition: 'center 30%',
     github: 'https://github.com/EARL146/app-',
     tech: ['Flutter', 'Dart', 'PHP', 'MySQL'],
@@ -224,7 +248,7 @@ export const PROJECTS = [
     title: 'HitoHouse',
     subtitle: 'Commercial catfish ordering',
     category: 'Backend / Java',
-    image: './projects/hitohouse.png',
+    image: '/projects/hitohouse.png',
     github: 'https://github.com/EARL146/JAVA-SYSTEM',
     tech: ['Java', 'Spring Boot'],
     icons: ['java', siSpringboot],
@@ -241,7 +265,7 @@ export const PROJECTS = [
     title: 'StreetFood',
     subtitle: 'Java desktop ordering system',
     category: 'Backend / Java',
-    image: './projects/streetfood-preview.svg',
+    image: '/projects/streetfood-preview.svg',
     imageAlt: 'Illustrated preview of the StreetFood desktop ordering system',
     github: 'https://github.com/EARL146/JAVA-SYSTEM',
     tech: ['Java 21', 'FlatLaf Swing'],
@@ -255,7 +279,7 @@ export const PROJECTS = [
     title: 'BarberGo',
     subtitle: 'Client barbershop landing page',
     category: 'Client Work',
-    image: './projects/barbergo-page.png',
+    image: '/projects/barbergo-page.png',
     github: 'https://github.com/EARL146/freelancer-files',
     tech: ['HTML5', 'CSS3', 'JavaScript'],
     icons: [siHtml5, siCss, siJavascript],
@@ -268,7 +292,7 @@ export const PROJECTS = [
     title: 'Portfolio v1',
     subtitle: 'Interactive SVG portfolio',
     category: 'Portfolio',
-    image: './projects/svgportfolio-preview.svg',
+    image: '/projects/svgportfolio-preview.svg',
     imageAlt: 'Illustrated preview of Portfolio Version 1.0',
     github: 'https://github.com/EARL146/svgportfolio',
     liveDemo: 'https://earl146.github.io/svgportfolio',
@@ -287,7 +311,7 @@ export const PROJECTS = [
     title: 'Daylight Booking',
     subtitle: 'Appointment & scheduling system',
     category: 'Business System',
-    image: './projects/appointment.jpg',
+    image: '/projects/appointment.jpg',
     imageAlt: 'Daylight appointment booking dashboard with weekly calendar and today\'s appointments',
     github: 'https://github.com/EARL146/Appointment-Booking-',
     tech: ['React', 'Vite', 'JavaScript', 'CSS'],
@@ -306,7 +330,7 @@ export const PROJECTS = [
     title: 'Northstar CRM',
     subtitle: 'Customer relationship management',
     category: 'Business System',
-    image: './projects/crm.jpg',
+    image: '/projects/crm.jpg',
     imageAlt: 'Northstar CRM overview dashboard with revenue chart and sales pipeline',
     github: 'https://github.com/EARL146/CRM-',
     tech: ['JavaScript', 'Vite', 'HTML5', 'CSS3'],
@@ -325,7 +349,7 @@ export const PROJECTS = [
     title: 'Goodswell Commerce',
     subtitle: 'E-commerce storefront & admin',
     category: 'Business System',
-    image: './projects/commerce.jpg',
+    image: '/projects/commerce.jpg',
     imageAlt: 'Goodswell Commerce admin overview with sales chart and recent orders',
     github: 'https://github.com/EARL146/Commerce',
     tech: ['JavaScript', 'Vite', 'HTML5', 'CSS3'],
@@ -344,7 +368,7 @@ export const PROJECTS = [
     title: 'CoreStack Monorepo',
     subtitle: 'Full-stack practice archive',
     category: 'Code Archive',
-    image: './projects/corestack.jpg',
+    image: '/projects/corestack.jpg',
     imageAlt: 'CoreStack admin dashboard page from the monorepo',
     github: 'https://github.com/EARL146/corestack-monorepo',
     tech: ['JavaScript', 'Python', 'SQL', 'Dart', 'Docker'],
@@ -363,7 +387,7 @@ export const PROJECTS = [
     title: 'Calc',
     subtitle: 'Web & Python calculators',
     category: 'Mini Project',
-    image: './projects/calculator.jpg',
+    image: '/projects/calculator.jpg',
     imageAlt: 'Dark themed web calculator interface',
     github: 'https://github.com/EARL146/calculator-dv',
     tech: ['HTML5', 'CSS3', 'JavaScript', 'Python'],
@@ -476,8 +500,8 @@ export const CERTIFICATES = [
     issuer: 'Learn Technology Today',
     date: 'September 6, 2026',
     code: 'LTT-COURSE-2026-000061',
-    image: './certificates/cert_fullstack_ai.png',
-    thumb: './certificates/cert_05_fullstack_ai.png',
+    image: '/certificates/cert_fullstack_ai.png',
+    thumb: '/certificates/cert_05_fullstack_ai.png',
     desc: 'Full-stack development credential covering frontend architecture, backend REST APIs, relational persistence, and generative AI tool integration.',
     skills: ['Frontend', 'Backend Architecture', 'REST APIs', 'AI Integration'],
     flagship: true
@@ -491,8 +515,8 @@ export const CERTIFICATES = [
     issuer: 'DataCamp',
     date: 'November 1, 2026',
     code: '#50,681,251',
-    image: './certificates/cert_07_datacamp_sql.jpg',
-    thumb: './certificates/cert_07_datacamp_sql.jpg',
+    image: '/certificates/cert_07_datacamp_sql.jpg',
+    thumb: '/certificates/cert_07_datacamp_sql.jpg',
     desc: 'DataCamp Statement of Accomplishment (2 hours) covering relational database organization, table structures, SQL querying, and data retrieval.',
     skills: ['SQL', 'Relational Databases', 'Querying']
   },
@@ -505,8 +529,8 @@ export const CERTIFICATES = [
     issuer: 'DataCamp',
     date: 'November 1, 2026',
     code: '#50,676,876',
-    image: './certificates/cert_08_datacamp_github_inter.jpg',
-    thumb: './certificates/cert_08_datacamp_github_inter.jpg',
+    image: '/certificates/cert_08_datacamp_github_inter.jpg',
+    thumb: '/certificates/cert_08_datacamp_github_inter.jpg',
     desc: 'DataCamp Statement of Accomplishment (3 hours) covering advanced GitHub collaboration workflows, pull requests, code reviews, and repository administration.',
     skills: ['GitHub', 'Pull Requests', 'Code Review', 'Collaboration']
   },
@@ -519,8 +543,8 @@ export const CERTIFICATES = [
     issuer: 'DataCamp',
     date: 'October 31, 2026',
     code: '#50,675,858',
-    image: './certificates/cert_09_datacamp_github_intro.jpg',
-    thumb: './certificates/cert_09_datacamp_github_intro.jpg',
+    image: '/certificates/cert_09_datacamp_github_intro.jpg',
+    thumb: '/certificates/cert_09_datacamp_github_intro.jpg',
     desc: 'DataCamp Statement of Accomplishment (2 hours) covering cloud repository hosting, remote branches, issues, and foundational GitHub project workflows.',
     skills: ['GitHub', 'Remote Repos', 'Branching']
   },
@@ -533,8 +557,8 @@ export const CERTIFICATES = [
     issuer: 'DataCamp',
     date: 'October 31, 2026',
     code: '#50,673,623',
-    image: './certificates/cert_10_datacamp_python_dev.jpg',
-    thumb: './certificates/cert_10_datacamp_python_dev.jpg',
+    image: '/certificates/cert_10_datacamp_python_dev.jpg',
+    thumb: '/certificates/cert_10_datacamp_python_dev.jpg',
     desc: 'DataCamp Statement of Accomplishment (3 hours) covering Python programming fundamentals, data structures, control flow, and modular function design for software developers.',
     skills: ['Python', 'Data Structures', 'Functions', 'Scripting']
   },
@@ -547,8 +571,8 @@ export const CERTIFICATES = [
     issuer: 'DataCamp',
     date: 'October 31, 2026',
     code: '#50,671,840',
-    image: './certificates/cert_11_datacamp_git_inter.jpg',
-    thumb: './certificates/cert_11_datacamp_git_inter.jpg',
+    image: '/certificates/cert_11_datacamp_git_inter.jpg',
+    thumb: '/certificates/cert_11_datacamp_git_inter.jpg',
     desc: 'DataCamp Statement of Accomplishment (2 hours) covering branching strategies, merge conflict resolution, commit history inspection, and remote repository synchronization.',
     skills: ['Git', 'Branching & Merging', 'Conflict Resolution']
   },
@@ -561,8 +585,8 @@ export const CERTIFICATES = [
     issuer: 'DataCamp',
     date: 'October 31, 2026',
     code: '#50,670,457',
-    image: './certificates/cert_12_datacamp_git_intro.jpg',
-    thumb: './certificates/cert_12_datacamp_git_intro.jpg',
+    image: '/certificates/cert_12_datacamp_git_intro.jpg',
+    thumb: '/certificates/cert_12_datacamp_git_intro.jpg',
     desc: 'DataCamp Statement of Accomplishment (2 hours) covering version control fundamentals, staging files, atomic commits, and tracking source code changes.',
     skills: ['Git', 'Version Control', 'Commits']
   },
@@ -575,8 +599,8 @@ export const CERTIFICATES = [
     issuer: 'TESDA Online Program',
     date: 'September 8, 2026',
     code: 'ucil0Zg8FT',
-    image: './certificates/cert_01_tesda.png',
-    thumb: './certificates/cert_01_tesda.png',
+    image: '/certificates/cert_01_tesda.png',
+    thumb: '/certificates/cert_01_tesda.png',
     desc: 'TESDA Online Program certificate for visual design principles, typography, and graphic layout design.',
     skills: ['Visual Design', 'Layout', 'Typography']
   },
@@ -589,8 +613,8 @@ export const CERTIFICATES = [
     issuer: 'OPSWAT Academy',
     date: 'September 30, 2026',
     code: '60040x9f2g',
-    image: './certificates/cert_02_icip.png',
-    thumb: './certificates/cert_02_icip.png',
+    image: '/certificates/cert_02_icip.png',
+    thumb: '/certificates/cert_02_icip.png',
     desc: 'Cybersecurity credential focused on protecting critical infrastructure and industrial digital systems.',
     skills: ['Cybersecurity', 'Critical Infrastructure', 'Risk Management']
   },
@@ -603,8 +627,8 @@ export const CERTIFICATES = [
     issuer: 'OPSWAT Academy',
     date: 'September 30, 2026',
     code: 'V44oh1q9',
-    image: './certificates/cert_03_ocfa.png',
-    thumb: './certificates/cert_03_ocfa.png',
+    image: '/certificates/cert_03_ocfa.png',
+    thumb: '/certificates/cert_03_ocfa.png',
     desc: 'Associate certification covering foundational cybersecurity defenses, network threat vectors, and threat mitigation.',
     skills: ['Network Security', 'Threat Assessment', 'Zero Trust']
   },
@@ -617,8 +641,8 @@ export const CERTIFICATES = [
     issuer: 'Python Philippines / Ateneo de Davao',
     date: 'October 17–18, 2026',
     code: 'PYCON-DVO-2026',
-    image: './certificates/cert_04_pycon.png',
-    thumb: './certificates/cert_04_pycon.png',
+    image: '/certificates/cert_04_pycon.png',
+    thumb: '/certificates/cert_04_pycon.png',
     desc: 'Participation credential from PyCon Davao 2026, covering the Python web ecosystem and developer tooling.',
     skills: ['Python', 'Community', 'Web Frameworks']
   },
@@ -631,8 +655,8 @@ export const CERTIFICATES = [
     issuer: 'Excelerate Digital',
     date: 'October 27, 2026',
     code: 'EXL-GHL-2026',
-    image: './certificates/cert_06_ghl_workshop.png',
-    thumb: './certificates/cert_06_ghl_workshop.png',
+    image: '/certificates/cert_06_ghl_workshop.png',
+    thumb: '/certificates/cert_06_ghl_workshop.png',
     desc: 'Workshop certificate for marketing automation workflows, CRM pipeline design, and funnel routing.',
     skills: ['CRM Workflows', 'Automation', 'Operations']
   }
@@ -675,7 +699,7 @@ export const VERSIONS = [
     meta: 'Original build',
     title: 'SVG Interactive Portfolio',
     copy: 'Custom SVG vector graphics, fluid animations and dark mode, built with plain HTML, CSS and JavaScript.',
-    image: './projects/svgportfolio-preview.svg',
+    image: '/projects/svgportfolio-preview.svg',
     href: 'https://earl146.github.io/svgportfolio',
     icons: [siHtml5, siCss, siJavascript]
   },
@@ -685,13 +709,13 @@ export const VERSIONS = [
     meta: 'You are here',
     title: 'React Portfolio',
     copy: 'A React and Vite app with a dashboard layout, routed pages, light and dark themes and a built-in guide bot.',
-    image: './illustrations/rail-avatar.webp',
+    image: '/illustrations/rail-avatar.webp',
     icons: [siReact, siVite, siThreedotjs]
   }
 ];
 
 export const ABOUT_ROLES = [
-  { title: 'Full-Stack Web Developer', icons: [siHtml5, siJavascript, siNodedotjs] },
+  { title: 'Owner of TesterScan.me', icons: [siReact, siNodedotjs, siHtml5] },
   { title: 'Backend · Java & Spring Boot', icons: ['java', siSpringboot, siMysql] },
   { title: 'Mobile · Flutter & Dart', icons: [siFlutter, siDart] },
   { title: 'Exploring Automation & AI', icons: [siN8n, siGooglegemini] }
@@ -699,24 +723,24 @@ export const ABOUT_ROLES = [
 
 export const FAQS = [
   {
-    q: 'What do you actually build?',
-    a: 'Responsive websites, backend apps and REST APIs with Java/Spring Boot, Node.js/Express or PHP, MySQL databases, and Flutter mobile apps.'
+    q: 'Who is Earlnis Pajo?',
+    a: 'Earlnis Willan A. Pajo, professionally known as Earlnis Pajo, is the Owner of TesterScan.me (https://testerscan.me/) and a BSIT student at Legacy Compostela College based in Compostela, Davao de Oro, Philippines. His official personal portfolio is https://earlnis.dev/.'
   },
   {
-    q: 'How do project timelines work?',
-    a: 'Timelines depend on the agreed scope, features and review steps. Share a short outline and your target date so we can set a realistic schedule.'
+    q: 'Who owns TesterScan.me?',
+    a: 'TesterScan.me is officially owned by Earlnis Willan A. Pajo (Earlnis Pajo). His official title for the platform is Owner of TesterScan.me, documented on https://testerscan.me/owner/ and connected directly to https://earlnis.dev/.'
+  },
+  {
+    q: 'What projects are featured in this portfolio?',
+    a: 'Featured work includes TesterScan.me (website security configuration assessment platform owned by Earlnis Pajo), plus real web, backend API, database, and Flutter mobile projects listed on the Projects page.'
   },
   {
     q: 'Which technologies do you work with?',
-    a: 'HTML, CSS and JavaScript; Java 21 and Spring Boot; Node.js and Express; PHP; MySQL and phpMyAdmin; and Flutter with Dart.'
+    a: 'HTML, CSS and JavaScript; Java 21 and Spring Boot; Node.js and Express; PHP; MySQL and phpMyAdmin; React; and Flutter with Dart.'
   },
   {
-    q: 'Do you offer n8n or AI automation?',
-    a: 'n8n and AI integrations are still foundational and exploratory for me. My main focus is full-stack web, backend, databases and mobile apps.'
-  },
-  {
-    q: 'What happens after I write?',
-    a: 'I read your message, ask any questions I need answered, then reply with a suggested scope and next steps.'
+    q: 'How can I contact Earlnis Pajo?',
+    a: 'Use the verified contact form on this page or email earlypajo@gmail.com. For TesterScan.me inquiries, you can also use https://testerscan.me/contact/.'
   }
 ];
 
