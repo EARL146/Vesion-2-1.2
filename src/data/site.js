@@ -17,6 +17,7 @@ import {
   siYoutube,
   siFacebook,
   siNextdotjs,
+  siLaravel,
   siNodedotjs,
   siPhp,
   siPhpmyadmin,
@@ -437,8 +438,8 @@ export const SERVICES = [
     short: 'Backend & APIs',
     sub: 'The logic and data behind the screen.',
     badge: 'REST ready',
-    icons: [siSpringboot, siNodedotjs, siExpress],
-    checks: ['Java and Spring Boot apps', 'Node.js and Express services', 'PHP backend endpoints']
+    icons: [siPhp, siLaravel, siNodedotjs],
+    checks: ['PHP', 'Laravel', 'Node.js']
   },
   {
     id: 'data',
