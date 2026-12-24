@@ -748,7 +748,7 @@
 
     .wf-row--top,
     .wf-row--bottom {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 184px), 1fr));
       gap: 8px;
       max-width: 100%;
     }
@@ -782,17 +782,11 @@
     .wf-node__title {
       font-size: 12px;
       line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .wf-node__sub {
       font-size: 10.5px;
       line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .wf-caption {

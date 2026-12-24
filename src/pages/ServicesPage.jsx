@@ -21,10 +21,12 @@ import VideoFlow from '../components/VideoFlow';
 
 const STAGE_ICONS = [Compass, Code2, Rocket];
 
+const BACKEND_STACK = SERVICES.find((service) => service.id === 'backend').checks.join(', ');
+
 const FLOW_TOP = [
   { id: 'brief', title: 'Project Brief', sub: 'Goals & scope', Icon: Zap, trigger: true, note: PIPELINE.main[0].detail },
   { id: 'schema', title: 'Schema Design', sub: 'MySQL tables', Icon: Database, note: PIPELINE.main[2].detail },
-  { id: 'api', title: 'REST Endpoints', sub: 'Node / Spring Boot', Icon: Server, note: 'Backend routes, validation and data queries are built and tested against the schema.' },
+  { id: 'api', title: 'REST Endpoints', sub: BACKEND_STACK, Icon: Server, note: 'Backend routes, validation and data queries are built and tested against the schema.' },
   { id: 'ui', title: 'Frontend UI', sub: 'Responsive screens', Icon: Layout, note: PIPELINE.main[3].detail },
   { id: 'qa', title: 'Review & QA', sub: 'Flows & states', Icon: ShieldCheck, note: PIPELINE.main[4].detail },
   { id: 'deploy', title: 'Live Deploy', sub: 'Static & cloud build', Icon: Globe, active: true, note: PIPELINE.main[5].detail }
@@ -145,7 +147,7 @@ export default function ServicesPage() {
             </p>
             <div className="sgrid__flow-tools">
               <span className="sgrid__flow-tool"><Database size={13} /> MySQL &amp; REST APIs</span>
-              <span className="sgrid__flow-tool"><Server size={13} /> Java 21 &amp; Node.js</span>
+              <span className="sgrid__flow-tool"><Server size={13} /> {BACKEND_STACK}</span>
               <span className="sgrid__flow-tool"><Rocket size={13} /> Vite &amp; Cloud Hosting</span>
             </div>
           </div>
