@@ -1,7 +1,9 @@
 import React from 'react';
 import { FileText, Globe, Server, Database, Smartphone, Workflow } from 'lucide-react';
 import { Link } from '../lib/router';
-import { CERTIFICATES, HOME, PROFILE, TOOLS } from '../data/site';
+import { siSpringboot, siThreedotjs } from 'simple-icons';
+import { CERTIFICATES, HOME, PROFILE } from '../data/site';
+import { CredentialOrbit, DailyDrivers } from '../components/HomeHighlights';
 import {
   ArrowUpRightIcon,
   BrandIcon,
@@ -34,28 +36,7 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
 
       {/* Daily Drivers Strip */}
       <div className="home__glass home__glass--tools">
-        <div className="home__tools">
-          <div className="home__tools-head">
-            <span className="home__tools-eyebrow">Daily drivers</span>
-            <span className="home__tools-label">Tools I work with</span>
-          </div>
-
-          <div className="tools-bar" role="list" aria-label="Daily tools and languages">
-            {TOOLS.map((tool) => (
-              <div
-                key={tool.name}
-                className="tools-bar__item"
-                role="listitem"
-                aria-label={tool.name}
-                title={tool.name}
-              >
-                <span className="tools-bar__tile">
-                  <BrandIcon item={tool} size={22} />
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+        <DailyDrivers />
       </div>
 
       {/* Main 4×2 Bento Showcase */}
@@ -184,12 +165,12 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
                   <i className="bento-pill__dot" />
                 </span>
                 <span className="bento-pill">
-                  <BrandIcon item={TOOLS[1]} size={14} />
+                  <BrandIcon item={siSpringboot} size={14} />
                   <span>Spring Boot</span>
                 </span>
               </div>
               <span className="bento-pill bento-pill--wide">
-                <BrandIcon item={TOOLS[5]} size={14} />
+                <BrandIcon item={siThreedotjs} size={14} />
                 <span>Portfolio v1 &amp; 3D Project Reel</span>
               </span>
             </div>
@@ -218,6 +199,7 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
                 <span>{CERTIFICATES.length} Certificates</span>
               </span>
             </div>
+            <CredentialOrbit />
           </Link>
 
           {/* 5. Bottom-Middle-Right Card: Services */}

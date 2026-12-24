@@ -526,19 +526,10 @@
 
   .mcert__media {
     position: relative;
-    display: grid;
-    place-items: center;
-    padding: 18px;
+    height: clamp(224px, 72vw, 290px);
     border-radius: 22px;
-    background: #0B1120;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), var(--shadow-soft);
-  }
-
-  .mcert__media img {
-    max-height: 210px;
-    width: auto;
-    border-radius: 8px;
-    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5);
+    background: radial-gradient(circle, rgba(var(--accent-rgb), 0.1), transparent 70%), var(--paper);
+    box-shadow: inset 0 0 0 1px var(--line), var(--shadow-soft);
   }
 
   .intro-site--mobile {
@@ -563,21 +554,6 @@
   .intro-site--mobile .intro-site__arrow {
     background: rgba(var(--accent-rgb), 0.12);
     color: var(--accent-ink);
-  }
-
-  .mcert__badge {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 11px;
-    border-radius: 999px;
-    background: rgba(6, 12, 26, 0.78);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
   }
 
   .mcert__title {

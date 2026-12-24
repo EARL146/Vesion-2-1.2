@@ -90,6 +90,18 @@ export default function TesterScanPage() {
           </div>
           <figcaption aria-live="polite">{screen.caption}</figcaption>
         </figure>
+
+        <section className="tester__feedback" aria-labelledby="tester-comments">
+          <h3 id="tester-comments">Community feedback</h3>
+          <div className="community-comments">
+            <figure>
+              <blockquote>This is a useful tool, thank you for sharing the update. Read-only and passive is exactly the right approach for small website owners who want to know their security posture without fear of breaking anything. Copy-ready fixes are the part that matters most; a report people can act on beats a scary score every time. If you ever want feedback from fellow creators, or a place to list TesterScan when you are ready, there is a small group I help run where makers share and sell their apps, you would be very welcome there.</blockquote>
+              <figcaption>RetiredTeacher Gene</figcaption>
+            </figure>
+            <blockquote>Nice, a lot of AI-built sites need this. Does it check for API keys showing up in the frontend JS? That's the one I keep seeing with Lovable and Bolt apps.</blockquote>
+            <blockquote className="community-reaction">&#x1F64C;&#x1F525;</blockquote>
+          </div>
+        </section>
       </div>
       <dialog ref={dialog} className="tester__zoom" aria-label={screen.label} onClick={() => dialog.current.close()}>
         <button type="button" aria-label="Close preview"><X size={20} /></button>

@@ -80,20 +80,13 @@ export const HOME = {
 
 /* "Daily drivers" strip on the home page */
 export const TOOLS = [
-  { name: 'Java 21', src: JAVA_LOGO },
-  { name: 'Spring Boot', icon: siSpringboot },
-  { name: 'Node.js', icon: siNodedotjs },
-  { name: 'Express', icon: siExpress, mono: true },
-  { name: 'MySQL', icon: siMysql },
-  { name: 'Flutter', icon: siFlutter },
-  { name: 'React', icon: siReact },
-  { name: 'GitHub', icon: siGithub, mono: true },
-  { name: 'VS Code', src: VSCODE_LOGO },
   { name: 'OmniRoute', src: OMNIROUTE_LOGO },
-  { name: 'Hermes', src: HERMES_LOGO },
-  { name: 'Obsidian', icon: siObsidian },
+  { name: 'Hermes Agent', src: HERMES_LOGO },
+  { name: 'Claude Code', src: '/tech-logos/claudecode.svg' },
+  { name: 'Codex', src: '/tech-logos/codex.svg' },
   { name: 'Terminal', src: TERMINAL_LOGO },
-  { name: 'Antigravity', src: ANTIGRAVITY_LOGO }
+  { name: 'Antigravity', src: ANTIGRAVITY_LOGO },
+  { name: 'Obsidian', icon: siObsidian }
 ];
 
 export const STACK_ROWS = [
@@ -591,7 +584,7 @@ export const CERTIFICATES = [
     date: 'September 6, 2026',
     code: 'LTT-COURSE-2026-000061',
     image: '/certificates/cert_fullstack_ai.png',
-    thumb: '/certificates/cert_05_fullstack_ai.png',
+    thumb: '/certificates/cert_05_fullstack_ai-thumb.webp',
     desc: 'Full-stack development credential covering frontend architecture, backend REST APIs, relational persistence, and generative AI tool integration.',
     skills: ['Frontend', 'Backend Architecture', 'REST APIs', 'AI Integration'],
     flagship: true
@@ -605,7 +598,7 @@ export const CERTIFICATES = [
     date: 'November 1, 2026',
     code: '#50,681,251',
     image: '/certificates/cert_07_datacamp_sql.jpg',
-    thumb: '/certificates/cert_07_datacamp_sql.jpg',
+    thumb: '/certificates/cert_07_datacamp_sql-thumb.webp',
     desc: 'DataCamp Statement of Accomplishment (2 hours) covering relational database organization, table structures, SQL querying, and data retrieval.',
     skills: ['SQL', 'Relational Databases', 'Querying']
   },
@@ -683,7 +676,7 @@ export const CERTIFICATES = [
     date: 'September 8, 2026',
     code: 'ucil0Zg8FT',
     image: '/certificates/cert_01_tesda.png',
-    thumb: '/certificates/cert_01_tesda.png',
+    thumb: '/certificates/cert_01_tesda-thumb.webp',
     desc: 'TESDA Online Program certificate for visual design principles, typography, and graphic layout design.',
     skills: ['Visual Design', 'Layout', 'Typography']
   },
@@ -696,7 +689,7 @@ export const CERTIFICATES = [
     date: 'September 30, 2026',
     code: '60040x9f2g',
     image: '/certificates/cert_02_icip.png',
-    thumb: '/certificates/cert_02_icip.png',
+    thumb: '/certificates/cert_02_icip-thumb.webp',
     desc: 'Cybersecurity credential focused on protecting critical infrastructure and industrial digital systems.',
     skills: ['Cybersecurity', 'Critical Infrastructure', 'Risk Management']
   },
@@ -722,7 +715,7 @@ export const CERTIFICATES = [
     date: 'October 17–18, 2026',
     code: 'PYCON-DVO-2026',
     image: '/certificates/cert_04_pycon.png',
-    thumb: '/certificates/cert_04_pycon.png',
+    thumb: '/certificates/cert_04_pycon-thumb.webp',
     desc: 'Participation credential from PyCon Davao 2026, covering the Python web ecosystem and developer tooling.',
     skills: ['Python', 'Community', 'Web Frameworks']
   },
@@ -735,7 +728,7 @@ export const CERTIFICATES = [
     date: 'October 27, 2026',
     code: 'EXL-GHL-2026',
     image: '/certificates/cert_06_ghl_workshop.png',
-    thumb: '/certificates/cert_06_ghl_workshop.png',
+    thumb: '/certificates/cert_06_ghl_workshop-thumb.webp',
     desc: 'Workshop certificate for marketing automation workflows, CRM pipeline design, and funnel routing.',
     skills: ['CRM Workflows', 'Automation', 'Operations']
   }

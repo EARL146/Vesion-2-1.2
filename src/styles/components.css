@@ -409,10 +409,6 @@
     box-shadow: none;
   }
 
-  .home__tools-eyebrow {
-    display: none;
-  }
-
   .home__tools-label {
     font-size: 19px;
   }
@@ -421,15 +417,17 @@
     background: none;
     box-shadow: none;
     padding: 2px 0 6px;
-    justify-content: flex-start;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(3px, 1.1vw, 10px);
+    overflow: visible;
   }
 
   .tools-bar__item {
     flex-direction: column;
     gap: 6px;
     padding: 0;
-    width: 66px;
+    width: 100%;
     font-size: 11px;
     font-weight: 500;
     color: var(--muted);
@@ -439,10 +437,15 @@
     display: none;
   }
 
+  .tools-bar__tile :is(img, svg) {
+    max-width: 64%;
+    max-height: 64%;
+  }
+
   .tools-bar__tile {
-    width: 50px;
-    height: 50px;
-    border-radius: 14px;
+    width: min(100%, 50px);
+    aspect-ratio: 1;
+    border-radius: min(3vw, 14px);
     background: var(--brands-chip-bg);
     color: #0B1E3F;
     box-shadow: inset 0 0 0 1px var(--brands-chip-border), 0 4px 10px -6px rgba(11, 30, 63, 0.35);
@@ -936,6 +939,88 @@
 }
 
 /* Credentials Medallion Card */
+.cred-orbit {
+  position: absolute;
+  inset: 8px;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.cred-orbit::before,
+.cred-orbit__center,
+.cred-orbit__tile {
+  position: absolute;
+  border: 1px solid rgba(29, 59, 103, 0.2);
+  background: white;
+  box-shadow: 0 4cqmin 6cqmin -3cqmin rgba(10, 27, 55, 0.28);
+}
+
+.cred-orbit::before {
+  content: '';
+  width: 76cqmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  border-color: var(--line-strong);
+}
+
+.cred-orbit__center {
+  width: 40cqmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #0b1e3f;
+  outline: 3cqmin solid rgba(var(--accent-rgb), 0.06);
+}
+
+.cred-orbit__center svg {
+  width: 61%;
+  height: 61%;
+}
+
+.cred-orbit__tile {
+  width: 24.5cqmin;
+  aspect-ratio: 1.2;
+  border-radius: 5cqmin;
+  padding: 1.6cqmin;
+  transform: rotate(var(--angle)) translateX(38cqmin) rotate(calc(-1 * var(--angle)));
+  transition: transform 360ms var(--ease-spring);
+}
+
+.cred-orbit__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 2cqmin;
+}
+
+.bento-card--creds {
+  container-type: size;
+}
+
+.bento-card--creds .cred-orbit {
+  top: 54px;
+}
+
+.bento-card--creds :is(.cred-orbit, .bento-card__desc, .cred-medallion-wrap) {
+  transition: opacity 160ms ease;
+}
+
+.bento-card--creds:is(:hover, :focus-visible) :is(.bento-card__desc, .cred-medallion-wrap),
+.bento-card--creds:not(:hover, :focus-visible) .cred-orbit {
+  opacity: 0;
+}
+
+.bento-card--creds:not(:hover, :focus-visible) .cred-orbit__tile {
+  transform: rotate(var(--angle)) translateX(0) rotate(calc(-1 * var(--angle))) scale(0.5);
+  transition-delay: 0ms;
+}
+
 .cred-medallion-wrap {
   margin-top: auto;
   padding-top: 8px;
@@ -997,6 +1082,30 @@
   font-size: 11.5px;
   font-weight: 600;
   box-shadow: 0 6px 16px -6px rgba(6, 12, 26, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='reduced']) .cred-orbit__tile {
+    transition-delay: var(--delay);
+  }
+}
+
+@container (width < 148px) {
+  .bento-card--creds .bento-card__head { gap: 6px; }
+  .bento-card--creds .bento-squircle { width: 30px; height: 30px; }
+  .bento-card--creds .bento-card__title { font-size: 14px; }
+}
+
+/* Keep the badge inside short desktop cards. */
+@container (height < 205px) {
+  .cred-pill { display: none; }
+  .cred-medallion { width: 80px; height: 80px; padding: 6px; }
+  .cred-medallion__mid { font-size: 12px; }
+}
+
+@container (height < 170px) {
+  .cred-medallion { display: none; }
+  .cred-pill { display: inline-flex; margin-top: 0; }
 }
 
 /* Services Numbered Mini-List */

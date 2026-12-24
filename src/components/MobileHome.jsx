@@ -1,5 +1,6 @@
 import React from 'react';
-import { FileText, ChevronRight, ShieldCheck } from 'lucide-react';
+import { FileText, ChevronRight } from 'lucide-react';
+import { CredentialOrbit, DailyDrivers } from './HomeHighlights';
 import { Link } from '../lib/router';
 import { CERTIFICATES, PROFILE } from '../data/site';
 import {
@@ -126,6 +127,10 @@ export default function MobileHome({ onOpenResume }) {
         </div>
       </section>
 
+      <section className="msec" aria-label="Daily drivers">
+        <DailyDrivers />
+      </section>
+
       <section className="msec" aria-label="Explore">
         <h3 className="msec__label">
           <span className="msec__num">01-05</span>
@@ -161,10 +166,7 @@ export default function MobileHome({ onOpenResume }) {
 
         <Link to="/certificates" className="mcert">
           <span className="mcert__media">
-            <img src={CERTIFICATES[0].image} loading="lazy" alt={CERTIFICATES[0].title} />
-            <span className="mcert__badge">
-              <ShieldCheck size={14} />{CERTIFICATES.length} certs
-            </span>
+            <CredentialOrbit />
           </span>
           <strong className="mcert__title">{CERTIFICATES.length} certificates and accomplishments.</strong>
           <span className="mcert__meta">DataCamp · TESDA · OPSWAT · PyCon Davao · Learn Technology Today · GHL</span>
