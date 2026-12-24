@@ -1012,6 +1012,13 @@
     text-overflow: ellipsis;
   }
 
+  @media (max-width: 374px) {
+    .cfilter {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-radius: 20px;
+    }
+  }
+
   .tgrid__shell,
   .tgrid__reel,
   .tgrid__ledger,
@@ -1022,7 +1029,7 @@
 
   .tgrid__stage {
     min-height: 236px;
-    padding: 14px;
+    padding: 14px 14px 78px;
     border-radius: 20px;
   }
 
@@ -1032,8 +1039,8 @@
   }
 
   .tgrid__play {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
   }
 
   .tgrid__picker {
@@ -1218,13 +1225,21 @@
     }
 
     .cmodal__stage {
-      gap: 6px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .cmodal__nav {
-      width: 32px;
-      height: 32px;
+      width: 42px;
+      height: 42px;
+      justify-self: end;
     }
+
+    .cmodal__nav:last-child { justify-self: start; }
+    .cmodal__frame { grid-column: 1 / -1; grid-row: 1; }
+    .cmodal .ppanel__ext, .cmodal__code, .tgrid__inspect-btn { min-height: 36px; }
+    .cmodal__footer { justify-content: flex-start; }
+    .cmodal__skills { flex-basis: 100%; }
 
     .cmodal__frame,
     .cmodal__frame--desktop,
@@ -1232,12 +1247,12 @@
     .cmodal__frame--phone {
       max-width: 100%;
       width: 100%;
-      padding: 10px;
+      padding: 6px;
       border-radius: 14px;
     }
 
     .cmodal__frame img {
-      max-height: 250px;
+      max-height: 340px;
       width: 100%;
       object-fit: contain;
     }

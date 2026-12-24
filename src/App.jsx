@@ -12,6 +12,7 @@ import ResumeModal from './components/ResumeModal';
 import HomePage from './pages/HomePage';
 import ProjectsPage from './pages/ProjectsPage';
 import ServicesPage from './pages/ServicesPage';
+import TesterScanPage from './pages/TesterScanPage';
 import LabPage from './pages/LabPage';
 import CertificatesPage from './pages/CertificatesPage';
 import AboutPage from './pages/AboutPage';
@@ -122,6 +123,8 @@ export default function App() {
         return <ProjectsPage onOpenProject={(id) => setActiveProjectId(id)} />;
       case '/services':
         return <ServicesPage />;
+      case '/testerscan':
+        return <TesterScanPage />;
       case '/lab':
         return <LabPage onOpenProject={(id) => setActiveProjectId(id)} />;
       case '/certificates':

@@ -14,6 +14,8 @@ import {
   siJavascript,
   siMysql,
   siN8n,
+  siYoutube,
+  siFacebook,
   siNextdotjs,
   siNodedotjs,
   siPhp,
@@ -465,12 +467,12 @@ export const SERVICES = [
   },
   {
     id: 'automation',
-    title: 'Workflow Experiments',
-    short: 'Automation',
-    sub: 'Early-stage n8n and AI prototypes.',
-    badge: 'Exploratory',
-    icons: [siN8n, siGooglegemini],
-    checks: ['Foundational n8n workflows', 'Basic AI integration', 'Small, scoped prototypes']
+    title: 'Video Automation',
+    short: 'n8n Video',
+    sub: 'Schedule videos from a Google Sheets queue.',
+    badge: 'n8n + Google Flow',
+    icons: [siN8n, siYoutube, siFacebook],
+    checks: ['Google Flow via MCP', 'YouTube and Facebook uploads', 'Google Sheets updates']
   }
 ];
 
@@ -490,10 +492,98 @@ export const PIPELINE = {
   ]
 };
 
+const DATACAMP_AI = [
+  {
+    id: 'cert-13',
+    file: 'ai-developers',
+    title: 'AI Engineer for Developers Associate',
+    short: 'AI Engineer · Developers',
+    desc: 'Associate certification in AI engineering for software developers.',
+    skills: ['AI Engineering', 'Development'],
+    linkedin: 'https://lnkd.in/p/gf_b3wr4',
+    credential: 'https://www.datacamp.com/certificate/AIEDA0012926809394',
+    code: 'AIEDA0012926809394'
+  },
+  {
+    id: 'cert-14',
+    file: 'ai-data-scientists',
+    title: 'AI Engineer for Data Scientists Associate',
+    short: 'AI Engineer · Data Scientists',
+    desc: 'Associate certification in AI engineering for data scientists.',
+    skills: ['AI Engineering', 'Data Science'],
+    linkedin: 'https://lnkd.in/p/gdkFr_u8',
+    credential: 'https://www.datacamp.com/certificate/AEDS0016869954571',
+    code: 'AEDS0016869954571'
+  },
+  {
+    id: 'cert-15',
+    file: 'advanced-ai-coding',
+    code: '#51,508,886',
+    title: 'Advanced AI-Assisted Coding for Developers',
+    short: 'Advanced AI-Assisted Coding',
+    desc: 'Course on using AI assistance in software development.',
+    skills: ['AI', 'Programming'],
+    linkedin: 'https://lnkd.in/p/g2yusKkD',
+    credential: 'https://www.datacamp.com/completed/statement-of-accomplishment/course/835f313b149f3d6fd2348038c33fe76491806e55'
+  },
+  {
+    id: 'cert-16',
+    file: 'development-copilot',
+    code: '#51,508,698',
+    title: 'Software Development with GitHub Copilot',
+    short: 'Development with GitHub Copilot',
+    desc: 'Course on using GitHub Copilot during software development.',
+    skills: ['GitHub Copilot', 'Development'],
+    linkedin: 'https://lnkd.in/p/gq_Gwk86',
+    credential: 'https://www.datacamp.com/completed/statement-of-accomplishment/course/968c223405f041160de1d797feef496768e3712b'
+  },
+  {
+    id: 'cert-17',
+    file: 'ai-ethics',
+    code: '#51,510,078',
+    title: 'AI Ethics',
+    short: 'AI Ethics',
+    desc: 'Course on bias, accountability and ethical decisions in AI systems.',
+    skills: ['Responsible AI', 'Ethics'],
+    linkedin: 'https://lnkd.in/p/g-hZa353',
+    credential: 'https://www.datacamp.com/completed/statement-of-accomplishment/course/56d9cd2e57ef820f8d70fbe9305966dff9b097ef'
+  },
+  {
+    id: 'cert-18',
+    file: 'openai-api',
+    code: '#51,511,239',
+    title: 'Working with the OpenAI API',
+    short: 'Working with the OpenAI API',
+    desc: 'Course on integrating OpenAI models into applications through the API.',
+    skills: ['OpenAI', 'APIs'],
+    linkedin: 'https://lnkd.in/p/gbtyfqN2',
+    credential: 'https://www.datacamp.com/completed/statement-of-accomplishment/course/47608b3a5df04ecf2ea86809f7d9ac0c67889ee5'
+  },
+  {
+    id: 'cert-19',
+    file: 'copilot-fundamentals',
+    code: '#1,018,628',
+    title: 'GitHub Copilot Fundamentals (GH-300)',
+    short: 'GitHub Copilot Fundamentals',
+    desc: 'Skill track covering the fundamentals of GitHub Copilot.',
+    skills: ['GitHub Copilot', 'GH-300'],
+    linkedin: 'https://lnkd.in/p/gtQqVcTg',
+    credential: 'https://www.datacamp.com/completed/statement-of-accomplishment/track/32fa2afd489772c268968cde3d678aac6a5052b0'
+  }
+].map(({ file, ...item }) => ({
+  category: 'datacamp',
+  issuer: 'DataCamp',
+  date: 'December 23, 2026',
+  image: `/certificates/datacamp-${file}.webp`,
+  thumb: `/certificates/datacamp-${file}-thumb.webp`,
+  pdf: `/certificates/datacamp-${file}.pdf`,
+  ...item
+}));
+
 export const CERTIFICATES = [
+  ...DATACAMP_AI,
   {
     id: 'cert-05',
-    num: '01',
     category: 'web',
     title: 'Full Stack Web Development + AI — Level 0',
     short: 'Full Stack + AI',
@@ -508,7 +598,6 @@ export const CERTIFICATES = [
   },
   {
     id: 'cert-07',
-    num: '02',
     category: 'datacamp',
     title: 'Introduction to SQL',
     short: 'Intro to SQL',
@@ -522,7 +611,6 @@ export const CERTIFICATES = [
   },
   {
     id: 'cert-08',
-    num: '03',
     category: 'datacamp',
     title: 'Intermediate GitHub Concepts',
     short: 'Intermediate GitHub',
@@ -536,7 +624,6 @@ export const CERTIFICATES = [
   },
   {
     id: 'cert-09',
-    num: '04',
     category: 'datacamp',
     title: 'Introduction to GitHub Concepts',
     short: 'Intro to GitHub',
@@ -550,7 +637,6 @@ export const CERTIFICATES = [
   },
   {
     id: 'cert-10',
-    num: '05',
     category: 'datacamp',
     title: 'Introduction to Python for Developers',
     short: 'Python for Devs',
@@ -564,7 +650,6 @@ export const CERTIFICATES = [
   },
   {
     id: 'cert-11',
-    num: '06',
     category: 'datacamp',
     title: 'Intermediate Git',
     short: 'Intermediate Git',
@@ -578,7 +663,6 @@ export const CERTIFICATES = [
   },
   {
     id: 'cert-12',
-    num: '07',
     category: 'datacamp',
     title: 'Introduction to Git',
     short: 'Intro to Git',
@@ -592,7 +676,6 @@ export const CERTIFICATES = [
   },
   {
     id: 'cert-01',
-    num: '08',
     category: 'web',
     title: 'Introduction to Visual Graphic Design',
     short: 'TESDA Graphic Design',
@@ -606,7 +689,6 @@ export const CERTIFICATES = [
   },
   {
     id: 'cert-02',
-    num: '09',
     category: 'cyber',
     title: 'Introduction to Critical Infrastructure Protection (ICIP)',
     short: 'OPSWAT ICIP',
@@ -620,7 +702,6 @@ export const CERTIFICATES = [
   },
   {
     id: 'cert-03',
-    num: '10',
     category: 'cyber',
     title: 'Cybersecurity Fundamentals Associate (OCFA)',
     short: 'OPSWAT OCFA',
@@ -634,7 +715,6 @@ export const CERTIFICATES = [
   },
   {
     id: 'cert-04',
-    num: '11',
     category: 'web',
     title: 'Certificate of Participation — PyCon Davao 2026',
     short: 'PyCon Davao 2026',
@@ -648,7 +728,6 @@ export const CERTIFICATES = [
   },
   {
     id: 'cert-06',
-    num: '12',
     category: 'cyber',
     title: 'LIVE: GoHighLevel Workshop',
     short: 'GHL Workshop',
@@ -660,7 +739,9 @@ export const CERTIFICATES = [
     desc: 'Workshop certificate for marketing automation workflows, CRM pipeline design, and funnel routing.',
     skills: ['CRM Workflows', 'Automation', 'Operations']
   }
-];
+].map((item, index) => ({ ...item, num: String(index + 1).padStart(2, '0') }));
+
+export const DATACAMP_COUNT = CERTIFICATES.filter((c) => c.category === 'datacamp').length;
 
 export const JOURNEY = [
   {
@@ -686,7 +767,7 @@ export const JOURNEY = [
     year: 'Now',
     title: 'BSIT',
     badge: 'Legacy Compostela College',
-    copy: 'Full-stack applications with Java 21, Spring Boot, Node.js, Express and Flutter, plus 12 verified certificates along the way.',
+    copy: `Full-stack applications with Java 21, Spring Boot, Node.js, Express and Flutter, plus ${CERTIFICATES.length} credentials along the way.`,
     tags: ['Java 21', 'Spring Boot', 'Flutter'],
     icon: siSpringboot
   }
@@ -748,6 +829,7 @@ export const NAV = [
   { path: '/', label: 'Home', icon: 'home' },
   { path: '/projects', label: 'Projects', icon: 'projects' },
   { path: '/services', label: 'Services', icon: 'services' },
+  { path: '/testerscan', label: 'TesterScan', icon: 'testerscan' },
   { path: '/lab', label: 'Dev Lab', icon: 'lab' },
   { path: '/certificates', label: 'Certificates', icon: 'certificates' },
   { path: '/about', label: 'About', icon: 'about' },

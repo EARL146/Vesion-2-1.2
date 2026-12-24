@@ -1,7 +1,7 @@
 import React from 'react';
 import { FileText, ChevronRight, ShieldCheck } from 'lucide-react';
 import { Link } from '../lib/router';
-import { PROFILE } from '../data/site';
+import { CERTIFICATES, PROFILE } from '../data/site';
 import {
   ArrowUpRightIcon,
   CodeBracketIcon,
@@ -24,7 +24,7 @@ const EXPLORE = [
     label: 'Services',
     path: '/services',
     title: 'Plan. Build. Ship.',
-    desc: 'Websites, REST APIs, MySQL & Flutter apps.'
+    desc: 'Websites, REST APIs, MySQL, Flutter apps and n8n video automation.'
   },
   {
     n: '03',
@@ -37,7 +37,7 @@ const EXPLORE = [
     n: '04',
     label: 'Certificates',
     path: '/certificates',
-    title: 'Twelve verified credentials',
+    title: `${CERTIFICATES.length} credentials`,
     desc: 'DataCamp, TESDA, OPSWAT, PyCon, Full Stack + AI and GHL.'
   },
   {
@@ -96,24 +96,22 @@ export default function MobileHome({ onOpenResume }) {
           Official personal portfolio of Earlnis Willan A. Pajo (Earlnis Pajo), Owner of TesterScan.me. Explore real web platforms, backend systems, mobile apps, and verified credentials.
         </p>
 
-        <a
-          href="https://testerscan.me/"
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to="/testerscan"
           className="intro-site intro-site--mobile"
-          aria-label="Open testerscan.me — Official platform owned by Earlnis Pajo"
+          aria-label="Explore TesterScan and watch the walkthrough"
         >
           <span className="intro-site__mark" aria-hidden="true">
             <TesterScanLogo size={25} />
           </span>
           <span className="intro-site__body">
             <strong className="intro-site__domain">testerscan.me</strong>
-            <span className="intro-site__sub">Owned by Earlnis Pajo</span>
+            <span className="intro-site__sub">Watch how it works</span>
           </span>
           <span className="intro-site__arrow" aria-hidden="true">
             <ArrowUpRightIcon size={15} />
           </span>
-        </a>
+        </Link>
 
         <SocialRow />
 
@@ -163,12 +161,12 @@ export default function MobileHome({ onOpenResume }) {
 
         <Link to="/certificates" className="mcert">
           <span className="mcert__media">
-            <img src="./certificates/cert_fullstack_ai.png" alt="Full Stack + AI certificate" />
+            <img src={CERTIFICATES[0].image} loading="lazy" alt={CERTIFICATES[0].title} />
             <span className="mcert__badge">
-              <ShieldCheck size={14} />12 certs
+              <ShieldCheck size={14} />{CERTIFICATES.length} certs
             </span>
           </span>
-          <strong className="mcert__title">Twelve credentials, real coursework behind each.</strong>
+          <strong className="mcert__title">{CERTIFICATES.length} certificates and accomplishments.</strong>
           <span className="mcert__meta">DataCamp · TESDA · OPSWAT · PyCon Davao · Learn Technology Today · GHL</span>
         </Link>
       </section>

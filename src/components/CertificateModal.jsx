@@ -18,6 +18,12 @@ export default function CertificateModal({ certIndex, onSelectIndex, onClose }) 
   const [copied, setCopied] = useState(false);
 
   const cert = certIndex !== null && certIndex >= 0 ? CERTIFICATES[certIndex] : null;
+  const activeTab = React.useRef(null);
+
+  useEffect(() => {
+    setCopied(false);
+    activeTab.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [certIndex]);
 
   useEffect(() => {
     if (!cert) return undefined;
@@ -85,12 +91,12 @@ export default function CertificateModal({ certIndex, onSelectIndex, onClose }) 
           </div>
 
           <a
-            href={cert.image}
+            href={cert.pdf || cert.image}
             target="_blank"
             rel="noopener noreferrer"
             className="ppanel__ext"
           >
-            <span>Full Image</span>
+            <span>{cert.pdf ? 'Open PDF' : 'Full Image'}</span>
             <ExternalLink size={12} />
           </a>
 
@@ -108,6 +114,7 @@ export default function CertificateModal({ certIndex, onSelectIndex, onClose }) 
           {CERTIFICATES.map((item, idx) => (
             <button
               key={item.id}
+              ref={idx === certIndex ? activeTab : null}
               type="button"
               role="tab"
               aria-selected={idx === certIndex}
@@ -131,9 +138,10 @@ export default function CertificateModal({ certIndex, onSelectIndex, onClose }) 
                 <ChevronLeft size={20} />
               </button>
 
-              <div className={`cmodal__frame cmodal__frame--${device}`}>
-                <img src={cert.image} alt={cert.title} />
-              </div>
+              <a className={`cmodal__frame cmodal__frame--${device}`} href={cert.pdf || cert.image}
+                target="_blank" rel="noopener noreferrer" aria-label={`Open original document for ${cert.title}`}>
+                <img key={cert.id} src={cert.image} alt={cert.title} />
+              </a>
 
               <button
                 type="button"
@@ -164,10 +172,12 @@ export default function CertificateModal({ certIndex, onSelectIndex, onClose }) 
                   ))}
                 </div>
 
-                <button type="button" className="cmodal__code" onClick={copyCode}>
+                {cert.credential && <a className="cmodal__code" href={cert.credential} target="_blank" rel="noopener noreferrer">DataCamp <ExternalLink size={14} /></a>}
+                {cert.linkedin && <a className="cmodal__code" href={cert.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ExternalLink size={14} /></a>}
+                {cert.code && <button type="button" className="cmodal__code" onClick={copyCode}>
                   <span>ID: {cert.code}</span>
                   {copied ? <Check size={14} /> : <Copy size={14} />}
-                </button>
+                </button>}
               </div>
             </div>
           </div>

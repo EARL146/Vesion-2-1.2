@@ -35,11 +35,18 @@ function seoStaticRoutesPlugin() {
           fallback: '<main><h1>Capabilities — Earlnis Pajo</h1><p>Official portfolio of Earlnis Willan A. Pajo (Earlnis Pajo), Owner of TesterScan.me.</p></main>'
         },
         {
+          dir: 'testerscan',
+          url: 'https://earlnis.dev/testerscan/',
+          title: 'TesterScan.me — Website Security Assessment by Earlnis Pajo',
+          description: 'Explore TesterScan, my read-only tool for reviewing HTTPS, security headers and DNS configuration.',
+          fallback: '<main><h1>TesterScan.me by Earlnis Pajo</h1><p>Review HTTPS, security headers and DNS configuration with <a href="https://testerscan.me/">TesterScan</a>.</p></main>'
+        },
+        {
           dir: 'certificates',
           url: 'https://earlnis.dev/certificates/',
           title: 'Verified Certificates — Earlnis Pajo (Earlnis Willan A. Pajo)',
           description: 'Verified credentials and certificates earned by Earlnis Willan A. Pajo (Earlnis Pajo), Owner of TesterScan.me.',
-          fallback: '<main><h1>Verified Certificates — Earlnis Willan A. Pajo</h1><p>12 verified certificates across DataCamp, TESDA, OPSWAT Academy, PyCon Davao, and Full Stack Web + AI.</p></main>'
+          fallback: '<main><h1>Certificates — Earlnis Willan A. Pajo</h1><p>AI engineering, programming, design and cybersecurity credentials from DataCamp, TESDA, OPSWAT Academy and more.</p></main>'
         },
         {
           dir: 'contact',

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { CERTIFICATES } from '../data/site';
 import { ArrowLeft, ArrowRight, ExternalLink, Github, ZoomIn, Sparkles, X } from 'lucide-react';
 
 const BARREL_ITEMS = [
@@ -84,10 +85,10 @@ const BARREL_ITEMS = [
   },
   {
     id: 'certificates',
-    title: '12 Official Technical Certifications',
+    title: `${CERTIFICATES.length} Technical Credentials`,
     category: 'Accreditation',
     badge: 'DataCamp · TESDA · OPSWAT · PyCon · Full Stack',
-    desc: 'Twelve verified certificate records covering DataCamp (SQL, Python, Git & GitHub), Full Stack + AI, TESDA visual design, OPSWAT cybersecurity, PyCon Davao, and GoHighLevel.',
+    desc: 'Credentials in AI engineering, SQL, Python, Git, GitHub, visual design, cybersecurity and automation.',
     image: './certificates/cert_05_fullstack_ai.png',
     github: null,
     demo: '#credentials',

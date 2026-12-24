@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { METHOD, SERVICES, PIPELINE } from '../data/site';
 import { BrandIcon } from '../components/Icons';
+import VideoFlow from '../components/VideoFlow';
 
 const STAGE_ICONS = [Compass, Code2, Rocket];
 
@@ -43,11 +44,12 @@ export default function ServicesPage() {
     <section className="page-view page-services" aria-label="Services and methodology">
       <header className="view__head">
         <span className="view__eyebrow">SERVICES</span>
-        <h2 className="view__title">Websites, APIs, databases and mobile apps.</h2>
-        <p className="view__lede">What I build, how it works, and what you get.</p>
+        <h2 className="view__title">Websites, apps and video automation.</h2>
+        <p className="view__lede">Explore my development services and follow my n8n video workflow step by step.</p>
       </header>
 
       <div className="sweep-glass sgrid__shell">
+        <VideoFlow />
         {/* 1. Top Method Card */}
         <div className="sgrid__method">
           <div className="sgrid__method-copy">
@@ -109,7 +111,7 @@ export default function ServicesPage() {
                     ))}
                   </div>
                   <span className="sgrid__service-index">
-                    {String(idx + 1).padStart(2, '0')} / 05
+                    {String(idx + 1).padStart(2, '0')} / {String(SERVICES.length).padStart(2, '0')}
                   </span>
                 </div>
 

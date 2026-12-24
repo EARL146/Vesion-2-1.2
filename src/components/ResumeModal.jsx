@@ -16,7 +16,7 @@ import {
   Cpu,
   ArrowUpRight
 } from 'lucide-react';
-import { PROFILE } from '../data/site';
+import { CERTIFICATES, PROFILE } from '../data/site';
 
 export default function ResumeModal({ isOpen, onClose }) {
   useEffect(() => {
@@ -234,7 +234,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               </p>
               <ul className="resume-bullet-list">
                 <li>Designed and built 10+ software systems and web applications (e-commerce, CRM pipelines, client booking, POS inventory, and mobile apps).</li>
-                <li>Earned 12 accredited credentials spanning DataCamp (SQL, Python, Git &amp; GitHub), Full-Stack Web Development + AI, Cybersecurity Infrastructure, and Visual Design.</li>
+                <li>Earned {CERTIFICATES.length} credentials in AI engineering, programming, web development, cybersecurity and visual design.</li>
               </ul>
             </div>
 
@@ -368,6 +368,13 @@ export default function ResumeModal({ isOpen, onClose }) {
             </h2>
 
             <div className="resume-certs-grid">
+              {CERTIFICATES.filter((cert) => cert.credential).map((cert) => (
+                <a key={cert.id} className="resume-cert-box" href={cert.pdf || cert.credential} target="_blank" rel="noopener noreferrer">
+                  <span className="cert-inst">{cert.issuer}</span>
+                  <h4 className="cert-name">{cert.title}</h4>
+                  <span className="cert-meta">{cert.date} · {cert.code}</span>
+                </a>
+              ))}
               <div className="resume-cert-box">
                 <span className="cert-inst">DataCamp</span>
                 <h4 className="cert-name">Introduction to SQL</h4>

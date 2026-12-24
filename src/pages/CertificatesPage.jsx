@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Eye, ShieldCheck, GraduationCap } from 'lucide-react';
-import { CERTIFICATES } from '../data/site';
+import { CERTIFICATES, DATACAMP_COUNT } from '../data/site';
 import { ArrowUpRightIcon } from '../components/Icons';
 
 const CERT_FILTERS = [
   { id: 'all', label: `All (${CERTIFICATES.length})` },
-  { id: 'datacamp', label: 'DataCamp (6)' },
+  { id: 'datacamp', label: `DataCamp (${DATACAMP_COUNT})` },
   { id: 'web', label: 'Web & AI' },
   { id: 'cyber', label: 'Cyber & Ops' }
 ];
@@ -32,9 +32,9 @@ export default function CertificatesPage({ onOpenCertificate }) {
     <section className="page-view page-certs" aria-label="Verified certificates">
       <header className="view__head">
         <span className="view__eyebrow">CERTIFICATES</span>
-        <h2 className="view__title">Twelve verified credentials behind the code.</h2>
+        <h2 className="view__title">{CERTIFICATES.length} certificates and accomplishments.</h2>
         <p className="view__lede">
-          Inspect each certificate at full size with device frames — including 6 DataCamp Statements of Accomplishment, TESDA, OPSWAT, PyCon Davao, Full Stack + AI and GoHighLevel.
+          Explore my work in AI engineering, software development, design and cybersecurity.
         </p>
 
         <div className="cfilter" role="tablist" aria-label="Filter certificates by issuer or track">
@@ -63,15 +63,21 @@ export default function CertificatesPage({ onOpenCertificate }) {
             aria-label={`Open ${current.title} in full-screen viewer`}
           >
             <img src={current.image} alt={current.title} className="tgrid__img" />
-            <div className="tgrid__shade" />
             <span className="tgrid__play" aria-hidden="true">
               <Eye size={24} />
             </span>
             <div className="tgrid__meta">
               <strong>{current.short}</strong>
-              <span>#{current.num} OF {totalStr} · TAP TO INSPECT FULL SIZE</span>
+              <span>#{current.num} OF {totalStr} · VIEW FULL SIZE</span>
             </div>
           </button>
+          {current.credential && (
+            <div className="credential-sources">
+              <a href={current.pdf} target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+              <a href={current.credential} target="_blank" rel="noopener noreferrer">DataCamp ↗</a>
+              <a href={current.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
+          )}
 
           <div className="tgrid__picker" role="tablist" aria-label="Select certificate preview">
             {visibleCerts.map(({ cert: c, idx }) => (
@@ -80,10 +86,12 @@ export default function CertificatesPage({ onOpenCertificate }) {
                 type="button"
                 role="tab"
                 aria-selected={selectedIdx === idx}
+                aria-label={c.title}
+                title={c.title}
                 className={`tgrid__pick ${selectedIdx === idx ? 'is-active' : ''}`}
                 onClick={() => setSelectedIdx(idx)}
               >
-                <img src={c.thumb} alt="" className="tgrid__pick-thumb" />
+                <img src={c.thumb} alt="" loading="lazy" className="tgrid__pick-thumb" />
                 <span className="tgrid__pick-copy">
                   <strong>{c.short}</strong>
                   <small>#{c.num}</small>
@@ -96,14 +104,9 @@ export default function CertificatesPage({ onOpenCertificate }) {
         {/* Right Ledger Column */}
         <div className="tgrid__ledger">
           <div className="tgrid__ledger-head">
-            <h3 className="tgrid__ledger-title">Twelve credentials. Real coursework behind them.</h3>
+            <h3 className="tgrid__ledger-title">{visibleCerts.length} credentials</h3>
             <p className="tgrid__ledger-sub">
-              <span className="only-desktop">
-                Click any row to preview on the left, or open it in the full-resolution viewer.
-              </span>
-              <span className="only-mobile">
-                Tap any credential below to preview above, or open it in the full-resolution viewer.
-              </span>
+              Select a credential or open the original document.
             </p>
           </div>
 
@@ -123,7 +126,7 @@ export default function CertificatesPage({ onOpenCertificate }) {
 
                   <div className="tgrid__body">
                     <div className="tgrid__row-head">
-                      <strong className="tgrid__name">{cert.short}</strong>
+                      <strong className="tgrid__name">{cert.credential ? cert.title : cert.short}</strong>
                       <span className="tgrid__role">{cert.issuer.toUpperCase()}</span>
                     </div>
 
@@ -133,6 +136,11 @@ export default function CertificatesPage({ onOpenCertificate }) {
                       {cert.skills.map((sk) => (
                         <span key={sk} className="tgrid__tag">{sk}</span>
                       ))}
+                      {cert.pdf && (
+                        <a className="tgrid__inspect-btn" href={cert.pdf} target="_blank" rel="noopener noreferrer">
+                          Open PDF <ArrowUpRightIcon size={12} />
+                        </a>
+                      )}
                       <button
                         type="button"
                         className="tgrid__inspect-btn"

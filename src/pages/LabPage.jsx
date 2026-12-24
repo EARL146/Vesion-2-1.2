@@ -12,7 +12,7 @@ import {
   Sparkles,
   X
 } from 'lucide-react';
-import { PROFILE, PROJECTS, STACK_ROWS } from '../data/site';
+import { CERTIFICATES, PROFILE, PROJECTS, STACK_ROWS } from '../data/site';
 import { ArrowUpRightIcon, BrandIcon, GitHubIcon } from '../components/Icons';
 
 const ProjectReel3D = lazy(() => import('../components/ProjectReel3D'));
@@ -228,7 +228,7 @@ export default function LabPage({ onOpenProject }) {
                     <span className="lab-status-box__label">TODAY</span>
                     <p>
                       <CheckCircle2 size={15} />
-                      <span>All {PROJECTS.length} repositories documented, 12 credentials verified, static build ready for GitHub Pages.</span>
+                      <span>All {PROJECTS.length} repositories documented, {CERTIFICATES.length} credentials listed, static build ready for GitHub Pages.</span>
                     </p>
                   </div>
 

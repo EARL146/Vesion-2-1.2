@@ -1,4 +1,4 @@
-import { Home, FolderOpen, Layers, Coffee, Star, User, MessageCircle, FileText } from 'lucide-react';
+import { Home, FolderOpen, Layers, Coffee, Star, User, MessageCircle, FileText, ShieldCheck } from 'lucide-react';
 import React from 'react';
 import { JAVA_LOGO } from '../data/site';
 
@@ -34,6 +34,7 @@ const RAIL_ICONS = {
   home: Home,
   projects: FolderOpen,
   services: Layers,
+  testerscan: ShieldCheck,
   lab: Coffee,
   certificates: Star,
   about: User,

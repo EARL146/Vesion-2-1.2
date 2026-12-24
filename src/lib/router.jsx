@@ -9,6 +9,7 @@ const KNOWN_ROUTES = new Set([
   '/',
   '/projects',
   '/services',
+  '/testerscan',
   '/lab',
   '/versions',
   '/certificates',
@@ -24,6 +25,7 @@ const HASH_MAP = {
   '#barrel': '/lab',
   '#versions': '/lab',
   '#services': '/services',
+  '#testerscan': '/testerscan',
   '#skills': '/about',
   '#credentials': '/certificates',
   '#certificates': '/certificates',
@@ -104,6 +106,11 @@ const ROUTE_META = {
     title: 'Capabilities & Workflow — Earlnis Pajo · Owner of TesterScan.me',
     description: 'Technical capabilities and project workflow of Earlnis Willan A. Pajo (Earlnis Pajo), Owner of TesterScan.me.',
     canonical: 'https://earlnis.dev/services/'
+  },
+  '/testerscan': {
+    title: 'TesterScan.me — Website Security Assessment by Earlnis Pajo',
+    description: 'Explore TesterScan, my read-only tool for reviewing HTTPS, security headers and DNS configuration.',
+    canonical: 'https://earlnis.dev/testerscan/'
   },
   '/lab': {
     title: 'Portfolio Archive — Earlnis Pajo (earlnis.dev)',

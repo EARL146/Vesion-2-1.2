@@ -1,13 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X, Send, ArrowUpRight, RotateCcw, Sparkles } from 'lucide-react';
 import { useRouter } from '../lib/router';
-import { PROFILE, PROJECTS } from '../data/site';
+import { CERTIFICATES, DATACAMP_COUNT, PROFILE, PROJECTS } from '../data/site';
 
 const PROJECT_COUNT = PROJECTS.length;
 
 const INITIAL_MESSAGE = {
   sender: 'bot',
-  text: `Hi! I’m EarlBot. Tap a question below or ask me about Earl’s ${PROJECT_COUNT} shipped projects, core tech stack, 12 verified certificates, BSIT background, or how to work together.`,
+  text: `Hi! I’m EarlBot. Ask me about Earl’s ${PROJECT_COUNT} projects, tech stack, ${CERTIFICATES.length} credentials, BSIT background, or how to work together.`,
   meta: 'EarlBot · Online'
 };
 
@@ -233,13 +233,13 @@ const KNOWLEDGE_BASE = [
   {
     triggers: ['cert', 'certificate', 'tesda', 'opswat', 'pycon', 'ghl', 'credential', 'datacamp', 'sql', 'python', 'git'],
     reply:
-      'Earl holds 12 verified certificates across DataCamp, web development, cybersecurity, and national TVET:',
+      `Earl has ${CERTIFICATES.length} credentials in AI, programming, cybersecurity and design.`,
     items: [
       {
-        num: '06',
-        title: 'DataCamp Statements (6)',
-        tag: 'SQL · Python · Git · GitHub',
-        desc: 'Intro to SQL, Intermediate GitHub, Intro to GitHub, Python for Devs, Intermediate Git & Intro to Git.',
+        num: String(DATACAMP_COUNT),
+        title: `DataCamp (${DATACAMP_COUNT})`,
+        tag: 'AI · SQL · Python · Git · GitHub',
+        desc: 'AI engineering, Copilot, AI ethics, OpenAI API, SQL, Python and version control.',
         to: '/certificates'
       },
       {
@@ -257,7 +257,7 @@ const KNOWLEDGE_BASE = [
         to: '/certificates'
       }
     ],
-    action: { label: 'View All 12 Certificates', to: '/certificates' }
+    action: { label: `View All ${CERTIFICATES.length} Certificates`, to: '/certificates' }
   },
   {
     triggers: ['stack', 'tech', 'skill', 'language', 'tool', 'java', 'node', 'mysql', 'core'],
@@ -282,7 +282,7 @@ const KNOWLEDGE_BASE = [
         num: '03',
         title: 'Database & Workflow',
         tag: 'MySQL · Git · GitHub',
-        desc: 'Relational schema design, phpMyAdmin & Exploring n8n/AI automation.',
+        desc: 'Relational schema design, phpMyAdmin and n8n video automation for YouTube and Facebook.',
         to: '/services'
       }
     ],
@@ -329,7 +329,7 @@ const KNOWLEDGE_BASE = [
 const QUICK_PROMPTS = [
   { label: `Shipped projects (${PROJECT_COUNT})`, query: 'What projects has Earl shipped?' },
   { label: 'Core tech stack', query: 'What is Earl’s core tech stack?' },
-  { label: '12 Certificates', query: 'Show his 12 certificates' },
+  { label: `${CERTIFICATES.length} Certificates`, query: 'Show his certificates' },
   { label: 'Resume / CV', query: 'Open Resume / CV' },
   { label: 'Contact Earl', query: 'How can I contact Earl?' }
 ];

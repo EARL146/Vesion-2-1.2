@@ -14,7 +14,7 @@ import {
   siGit
 } from 'simple-icons';
 import { Link } from '../lib/router';
-import { PROFILE } from '../data/site';
+import { CERTIFICATES, PROFILE } from '../data/site';
 import { ArrowUpRightIcon, BrandIcon } from '../components/Icons';
 
 const CAPABILITIES = [
@@ -111,7 +111,7 @@ export default function AboutPage() {
                 <Award size={18} />
               </span>
               <div className="agrid__cell-copy">
-                <strong className="agrid__cell-title">12× Verified Tech Certificates</strong>
+                <strong className="agrid__cell-title">{CERTIFICATES.length} Tech Credentials</strong>
                 <span className="agrid__cell-meta">DATACAMP · TESDA · OPSWAT · PYCON · FULL STACK + AI · GHL</span>
               </div>
               <span className="agrid__cell-go" aria-hidden="true">

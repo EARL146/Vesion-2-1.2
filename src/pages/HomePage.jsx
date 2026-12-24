@@ -1,7 +1,7 @@
 import React from 'react';
 import { FileText, Globe, Server, Database, Smartphone, Workflow } from 'lucide-react';
 import { Link } from '../lib/router';
-import { HOME, PROFILE, TOOLS } from '../data/site';
+import { CERTIFICATES, HOME, PROFILE, TOOLS } from '../data/site';
 import {
   ArrowUpRightIcon,
   BrandIcon,
@@ -10,8 +10,6 @@ import {
   VerifiedBadge
 } from '../components/Icons';
 import MobileHome from '../components/MobileHome';
-
-const TESTERSCAN_URL = 'https://testerscan.me';
 
 export default function HomePage({ onOpenResume, onOpenProject }) {
   return (
@@ -99,25 +97,22 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
               </p>
             </div>
 
-            <a
-              href={TESTERSCAN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/testerscan"
               className="intro-site"
-              aria-label="Open testerscan.me — Official platform owned by Earlnis Pajo"
-              title="Open testerscan.me (Owned by Earlnis Pajo)"
+              aria-label="Explore TesterScan and watch the walkthrough"
             >
               <span className="intro-site__mark" aria-hidden="true">
                 <TesterScanLogo size={21} />
               </span>
               <span className="intro-site__body">
                 <strong className="intro-site__domain">testerscan.me</strong>
-                <span className="intro-site__sub">Owned by Earlnis Pajo</span>
+                <span className="intro-site__sub">Watch how it works</span>
               </span>
               <span className="intro-site__arrow" aria-hidden="true">
                 <ArrowUpRightIcon size={13} />
               </span>
-            </a>
+            </Link>
 
             <a
               href={PROFILE.github}
@@ -207,20 +202,20 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
               <h3 className="bento-card__title">Credentials</h3>
             </div>
             <p className="bento-card__desc">
-              12 verified tech certificates. BSIT Undergraduate.
+              {CERTIFICATES.length} tech credentials. BSIT Undergraduate.
             </p>
 
             <div className="cred-medallion-wrap">
               <div className="cred-medallion">
                 <div className="cred-medallion__inner">
                   <span className="cred-medallion__top">VERIFIED</span>
-                  <strong className="cred-medallion__mid">12× CERTS</strong>
+                  <strong className="cred-medallion__mid">{CERTIFICATES.length}× CERTS</strong>
                   <span className="cred-medallion__bot">TECH &amp; AI</span>
                 </div>
               </div>
               <span className="cred-pill">
                 <VerifiedBadge size={14} />
-                <span>12 Certificates</span>
+                <span>{CERTIFICATES.length} Certificates</span>
               </span>
             </div>
           </Link>
@@ -258,7 +253,7 @@ export default function HomePage({ onOpenResume, onOpenProject }) {
               </li>
               <li>
                 <span className="bento-slist__icon"><Workflow size={13} /></span>
-                <span className="bento-slist__name">Workflows</span>
+                <span className="bento-slist__name">n8n Video Automation</span>
                 <span className="bento-slist__num">05</span>
               </li>
             </ul>
